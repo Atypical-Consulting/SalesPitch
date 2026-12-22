@@ -62,7 +62,7 @@
                                   AnchorOrigin="Origin.BottomCenter">
                             @foreach (var framework in Enum.GetValues<SalesPitchFramework>())
                             {
-                                <MudSelectItem Value="@framework">@GetFrameworkDisplayName(framework)</MudSelectItem>
+                                <MudSelectItem Value="@framework">@framework.DisplayName()</MudSelectItem>
                             }
                         </MudSelect>
                         
@@ -151,7 +151,7 @@
                             <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="2">
                                 <MudProgressCircular Color="Color.Primary" Size="Size.Small" Indeterminate="true" />
                                 <MudText Typo="Typo.body2" Color="Color.Primary">
-                                    Streaming live... (@GetFrameworkDisplayName(_request.Framework))
+                                    Streaming live... (@_request.Framework.DisplayName())
                                 </MudText>
                             </MudStack>
                             
@@ -169,7 +169,7 @@
                     else if (!string.IsNullOrEmpty(_streamedContent))
                     {
                         <MudStack Spacing="3">
-                            <MudChip T="string" Text="@($"Framework: {GetFrameworkDisplayName(_request.Framework)} • Words: {_wordCount}")" 
+                            <MudChip T="string" Text="@($"Framework: {_request.Framework.DisplayName()} • Words: {_wordCount}")" 
                                     Color="Color.Success" 
                                     Size="Size.Small" />
                             
@@ -303,24 +303,6 @@
             _request.Features = "Multiple data sources, Interactive reporting, Custom dashboards, Sharing and collaboration, Integration with other Microsoft services, Real-time data updates, Security and data governance";
             _request.Benefits = "Informed decision making, Increased productivity, Accessibility, Flexibility, Scalability, Continuous improvement";
         }
-    }
-
-    private static string GetFrameworkDisplayName(SalesPitchFramework framework)
-    {
-        return framework switch
-        {
-            SalesPitchFramework.AIDA => "AIDA (Attention, Interest, Desire, Action)",
-            SalesPitchFramework.PAS => "PAS (Problem-Agitate-Solve)",
-            SalesPitchFramework.USP => "USP (Unique Selling Proposition)",
-            SalesPitchFramework.FeaturesBenefits => "Features-Benefits",
-            SalesPitchFramework.Storytelling => "Storytelling",
-            SalesPitchFramework.WIIFM => "WIIFM (What's In It For Me)",
-            SalesPitchFramework.Youtility => "Youtility",
-            SalesPitchFramework.FAB => "FAB (Features, Advantages, Benefits)",
-            SalesPitchFramework.HHE => "HHE (Headline, Hook, Empathy)",
-            SalesPitchFramework.SUSPENSE => "SUSPENSE (Surprise, Uniqueness, Specifics, Promise, Excitement, Newness, Story)",
-            _ => framework.ToString()
-        };
     }
 
     private async Task CopyToClipboard()

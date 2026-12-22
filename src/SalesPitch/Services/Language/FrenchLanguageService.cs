@@ -7,7 +7,7 @@ public class FrenchLanguageService : ILanguageService
     public string GetChatGPTUserPrompt(SalesPitchSettings settings)
     {
         return $"""
-            Rédige un argumentaire de vente pour le produit suivant en utilisant le framework de vente {settings.Framework}. 
+            Rédige un argumentaire de vente pour le produit suivant en utilisant le framework de vente {SalesPitchFrameworkMarkup(settings.Framework)}. 
             Insiste sur les problèmes et les avantages. 
             Formule l'argumentaire de manière à ce qu'il puisse être présenté au public, avec des titres qui attirent l'attention tout au long de l'argumentaire, 
             n'ajoute pas d'instructions.
@@ -53,6 +53,8 @@ public class FrenchLanguageService : ILanguageService
                 => $"{framework} (Titre, Accroche, Empathie)",
             SalesPitchFramework.SUSPENSE
                 => $"{framework} (Surprise, Originalité, Détails spécifiques, Promesse, Excitation, Nouveauté, Histoire)",
+            SalesPitchFramework.Pixar
+                => $"{framework} (Il était une fois… Chaque jour… Un jour… À cause de cela… À cause de cela… Jusqu'au jour où…)",
             _ => throw new ArgumentOutOfRangeException(nameof(framework), framework, null)
         };
 

@@ -7,7 +7,7 @@ public class SpanishLanguageService : ILanguageService
     public string GetChatGPTUserPrompt(SalesPitchSettings settings)
     {
         return $"""
-            Redacta un argumento de venta para el siguiente producto utilizando el marco de ventas {settings.Framework}. 
+            Redacta un argumento de venta para el siguiente producto utilizando el marco de ventas {SalesPitchFrameworkMarkup(settings.Framework)}. 
             Insiste en los problemas y las ventajas. 
             Formula el argumento de manera que pueda ser presentado al público, con títulos que atraigan la atención a lo largo del argumento, 
             no añadas instrucciones.
@@ -53,6 +53,8 @@ public class SpanishLanguageService : ILanguageService
                 => $"{framework} (Título, Gancho, Empatía)",
             SalesPitchFramework.SUSPENSE
                 => $"{framework} (Sorpresa, Originalidad, Detalles específicos, Promesa, Excitación, Novedad, Historia)",
+            SalesPitchFramework.Pixar
+                => $"{framework} (Érase una vez… Todos los días… Un día… A causa de eso… A causa de eso… Hasta que por fin…)",
             _ => throw new ArgumentOutOfRangeException(nameof(framework), framework, null)
         };
 

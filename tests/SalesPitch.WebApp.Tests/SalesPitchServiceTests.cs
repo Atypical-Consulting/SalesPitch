@@ -48,6 +48,21 @@ public class SalesPitchServiceTests
     }
 
     [Fact]
+    public async Task Describes_the_Pixar_structure_in_the_prompt()
+    {
+        OpenAiStub stub = new(HttpStatusCode.OK, "application/json", Completion);
+
+        await stub.Service().GenerateSalesPitchAsync(new SalesPitchRequest { Framework = SalesPitchFramework.Pixar }, Token);
+
+        Assert.Contains("Once upon a time", stub.RequestBody);
+        Assert.Contains("Until finally", stub.RequestBody);
+    }
+
+    [Fact]
+    public void Every_framework_has_a_display_name()
+        => Assert.All(Enum.GetValues<SalesPitchFramework>(), framework => Assert.NotEmpty(framework.DisplayName()));
+
+    [Fact]
     public async Task Streams_the_chunks_in_order()
     {
         OpenAiStub stub = new(HttpStatusCode.OK, "text/event-stream", Stream);

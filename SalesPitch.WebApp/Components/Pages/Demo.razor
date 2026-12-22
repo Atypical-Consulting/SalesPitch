@@ -45,7 +45,7 @@
                               AnchorOrigin="Origin.BottomCenter">
                         @foreach (var framework in Enum.GetValues<SalesPitchFramework>())
                         {
-                            <MudSelectItem Value="@framework">@GetFrameworkDisplayName(framework)</MudSelectItem>
+                            <MudSelectItem Value="@framework">@framework.DisplayName()</MudSelectItem>
                         }
                     </MudSelect>
                     
@@ -83,14 +83,14 @@
                             <MudProgressCircular Color="Color.Primary" Indeterminate="true" />
                             <MudText Typo="Typo.body1">Generating your demo sales pitch...</MudText>
                             <MudText Typo="Typo.body2" Color="Color.Secondary">
-                                Framework: @GetFrameworkDisplayName(_selectedFramework)
+                                Framework: @_selectedFramework.DisplayName()
                             </MudText>
                         </MudStack>
                     }
                     else if (!string.IsNullOrEmpty(_generatedPitch))
                     {
                         <MudStack Spacing="3">
-                            <MudChip T="string" Text="@($"Framework: {GetFrameworkDisplayName(_selectedFramework)}")" 
+                            <MudChip T="string" Text="@($"Framework: {_selectedFramework.DisplayName()}")" 
                                     Color="Color.Primary" 
                                     Size="Size.Small" />
                             
@@ -195,23 +195,5 @@
         {
             _isGenerating = false;
         }
-    }
-
-    private static string GetFrameworkDisplayName(SalesPitchFramework framework)
-    {
-        return framework switch
-        {
-            SalesPitchFramework.AIDA => "AIDA (Attention, Interest, Desire, Action)",
-            SalesPitchFramework.PAS => "PAS (Problem-Agitate-Solve)",
-            SalesPitchFramework.USP => "USP (Unique Selling Proposition)",
-            SalesPitchFramework.FeaturesBenefits => "Features-Benefits",
-            SalesPitchFramework.Storytelling => "Storytelling",
-            SalesPitchFramework.WIIFM => "WIIFM (What's In It For Me)",
-            SalesPitchFramework.Youtility => "Youtility",
-            SalesPitchFramework.FAB => "FAB (Features, Advantages, Benefits)",
-            SalesPitchFramework.HHE => "HHE (Headline, Hook, Empathy)",
-            SalesPitchFramework.SUSPENSE => "SUSPENSE (Surprise, Uniqueness, Specifics, Promise, Excitement, Newness, Story)",
-            _ => framework.ToString()
-        };
     }
 }

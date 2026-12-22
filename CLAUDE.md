@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-SalesPitch is a .NET 11.0 CLI application that generates professional sales pitches using OpenAI (`gpt-6-luna` by default, set by `OpenAIServiceOptions:Model`). The application supports multiple languages (English, French, German, Spanish) and implements 10 different sales frameworks (AIDA, PAS, USP, etc.).
+SalesPitch is a .NET 11.0 CLI application that generates professional sales pitches using OpenAI (`gpt-6-luna` by default, set by `OpenAIServiceOptions:Model`). The application supports multiple languages (English, French, German, Spanish) and implements 11 different sales frameworks (AIDA, PAS, USP, etc.).
 
 ## Common Commands
 
@@ -52,8 +52,8 @@ dotnet publish src/SalesPitch --configuration Release --self-contained --runtime
 - Language services factory pattern for multi-language support
 
 ### Sales Frameworks
-The application implements 10 sales frameworks as an enum (`SalesPitchFramework`):
-AIDA, PAS, USP, Features-Benefits, Storytelling, WIIFM, Youtility, FAB, HHE, SUSPENSE
+The application implements 11 sales frameworks as an enum (`SalesPitchFramework`):
+AIDA, PAS, USP, Features-Benefits, Storytelling, WIIFM, Youtility, FAB, HHE, SUSPENSE, Pixar
 
 ### Language Support
 Multi-language architecture with dedicated service classes for each supported language, managed through `SpectreLanguageServiceFactory`.

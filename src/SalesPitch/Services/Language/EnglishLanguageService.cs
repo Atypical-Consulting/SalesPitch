@@ -7,7 +7,7 @@ public class EnglishLanguageService : ILanguageService
     public string GetChatGPTUserPrompt(SalesPitchSettings settings)
     {
         return $"""
-            The structure should be based on the {settings.Framework} framework. 
+            The structure should be based on the {SalesPitchFrameworkMarkup(settings.Framework)} framework. 
             Your focus should predominantly be on highlighting the product's challenges and advantages, 
             using compelling headlines to draw in the audience.
             The output must be print-ready without any instructions.
@@ -66,6 +66,8 @@ public class EnglishLanguageService : ILanguageService
                 => $"{framework} (Headline, Hook, Empathy)",
             SalesPitchFramework.SUSPENSE
                 => $"{framework} (Surprise, Uniqueness, Specifics, Promise, Excitement, Newness, Story)",
+            SalesPitchFramework.Pixar
+                => $"{framework} (Once upon a time… Every day… One day… Because of that… Because of that… Until finally…)",
             _ => throw new ArgumentOutOfRangeException(nameof(framework), framework, null)
         };
 

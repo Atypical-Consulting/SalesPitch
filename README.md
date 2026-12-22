@@ -46,7 +46,7 @@ Writing compelling, tailored sales pitches for every prospect is time-consuming.
 
 ## The Solution
 
-**SalesPitch** uses OpenAI to generate tailored, professional sales pitches from minimal input via an interactive CLI. Choose from 10 proven sales frameworks, pick your target language, describe your product, and get a polished pitch in seconds.
+**SalesPitch** uses OpenAI to generate tailored, professional sales pitches from minimal input via an interactive CLI. Choose from 11 proven sales frameworks, pick your target language, describe your product, and get a polished pitch in seconds.
 
 ```sh
 dotnet run --configuration Release --project src/SalesPitch
@@ -61,7 +61,7 @@ dotnet run --configuration Release --project src/SalesPitch
 ## Features
 
 - [x] AI-powered pitch generation using OpenAI, with a configurable model (`gpt-6-luna` by default)
-- [x] 10 proven sales pitch frameworks (AIDA, PAS, USP, Features-Benefits, Storytelling, WIIFM, Youtility, FAB, HHE, SUSPENSE)
+- [x] 11 proven sales pitch frameworks (AIDA, PAS, USP, Features-Benefits, Storytelling, WIIFM, Youtility, FAB, HHE, SUSPENSE, Pixar)
 - [x] Multi-language support (French, English, German, Spanish)
 - [x] Interactive CLI powered by Spectre.Console
 - [x] Demo data mode for quick evaluation
