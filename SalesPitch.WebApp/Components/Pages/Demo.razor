@@ -63,7 +63,6 @@
                               Color="Color.Primary"
                               StartIcon="@Icons.Material.Filled.Create"
                               OnClick="@GenerateDemoPitch"
-                              Loading="@_isGenerating"
                               Disabled="@_isGenerating"
                               FullWidth="true"
                               Class="mt-4">
@@ -169,7 +168,6 @@
         {
             _isGenerating = true;
             _generatedPitch = string.Empty;
-            StateHasChanged();
             
             var request = new SalesPitchRequest
             {
@@ -196,7 +194,6 @@
         finally
         {
             _isGenerating = false;
-            StateHasChanged();
         }
     }
 

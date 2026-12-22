@@ -1,0 +1,30 @@
+name: release-please
+
+# On every push to dev, release-please keeps one release PR up to date (CHANGELOG.md and
+# .release-please-manifest.json). Merging that PR tags vX.Y.Z and creates the GitHub Release.
+on:
+  push:
+    branches: [dev]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  # Needed to create the `autorelease: pending` label, by which a merged release PR is recognised.
+  issues: write
+
+# Never cancel a run mid-tag: the tag and the manifest could be left half-applied.
+concurrency:
+  group: release-please
+  cancel-in-progress: false
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5
+        with:
+          target-branch: dev
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json

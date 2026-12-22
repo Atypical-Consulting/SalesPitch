@@ -2,24 +2,22 @@
 
     <PropertyGroup>
         <OutputType>Exe</OutputType>
-        <TargetFramework>net10.0</TargetFramework>
-        <ImplicitUsings>enable</ImplicitUsings>
-        <Nullable>enable</Nullable>
+        <TargetFramework>net11.0</TargetFramework>
         <UserSecretsId>458c1c01-d3e1-4d45-9846-e8beb07f93ce</UserSecretsId>
     </PropertyGroup>
 
     <ItemGroup>
-      <PackageReference Include="Betalgo.Ranul.OpenAI" Version="9.2.6" />
-      <PackageReference Include="Microsoft.Extensions.Configuration" Version="10.0.12" />
-      <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="10.0.12" />
-      <PackageReference Include="Microsoft.Extensions.Configuration.UserSecrets" Version="10.0.12" />
-      <PackageReference Include="Scrutor" Version="7.0.0" />
-      <PackageReference Include="Spectre.Console" Version="0.57.2" />
-      <PackageReference Include="Spectre.Console.Analyzer" Version="1.0.0">
+      <PackageReference Include="Betalgo.Ranul.OpenAI" />
+      <PackageReference Include="Microsoft.Extensions.Configuration" />
+      <PackageReference Include="Microsoft.Extensions.Configuration.Json" />
+      <PackageReference Include="Microsoft.Extensions.Configuration.UserSecrets" />
+      <PackageReference Include="Scrutor" />
+      <PackageReference Include="Spectre.Console" />
+      <PackageReference Include="Spectre.Console.Analyzer">
         <PrivateAssets>all</PrivateAssets>
         <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       </PackageReference>
-      <PackageReference Include="Spectre.Console.Cli" Version="0.55.0" />
+      <PackageReference Include="Spectre.Console.Cli" />
     </ItemGroup>
 
     <ItemGroup>

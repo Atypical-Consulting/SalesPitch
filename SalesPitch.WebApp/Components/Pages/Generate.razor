@@ -147,7 +147,6 @@
                                               Color="Color.Primary"
                                               StartIcon="@Icons.Material.Filled.AutoAwesome"
                                               Size="Size.Large"
-                                              Loading="@_isGenerating"
                                               Disabled="@_isGenerating"
                                               Class="action-button primary-button">
                                         @(_isGenerating ? "Generating..." : "Generate Pitch")
@@ -191,7 +190,7 @@
                             <MudIconButton Icon="@Icons.Material.Filled.ContentCopy" 
                                           Color="Color.Primary"
                                           OnClick="@CopyToClipboard"
-                                          Title="Copy to clipboard" />
+                                          title="Copy to clipboard" />
                         }
                     </MudStack>
                     
@@ -251,7 +250,6 @@
         {
             _isGenerating = true;
             _generatedPitch = string.Empty;
-            StateHasChanged();
             
             if (_request.IsDemo)
             {
@@ -272,7 +270,6 @@
         finally
         {
             _isGenerating = false;
-            StateHasChanged();
         }
     }
 
