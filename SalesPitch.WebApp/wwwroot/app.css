@@ -12,23 +12,6 @@ body {
     --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Enhanced form validation styles */
-.valid.modified:not([type=checkbox]) {
-    outline: 2px solid #10b981;
-    outline-offset: 2px;
-}
-
-.invalid {
-    outline: 2px solid #ef4444;
-    outline-offset: 2px;
-}
-
-.validation-message {
-    color: #ef4444;
-    font-size: 0.875rem;
-    margin-top: 0.25rem;
-}
-
 /* Enhanced app bar styles */
 .app-bar-gradient {
     background: var(--primary-gradient) !important;

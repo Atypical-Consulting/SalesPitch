@@ -48,14 +48,19 @@ public sealed partial class PageTests(PageTests.App app) : IClassFixture<PageTes
     }
 
     [Fact]
-    public async Task Stylesheet_carries_both_themes()
+    public async Task Stylesheet_carries_both_themes_and_the_utilities_the_pages_use()
     {
         string css = await app.CreateClient().GetStringAsync("/css/app.css", Token);
 
         Assert.Contains("salespitch-dark", css);
         Assert.Contains("#6366f1", css);
         Assert.Contains("#818cf8", css);
+        Assert.Contains(".w-64", css);
     }
+
+    [Fact]
+    public async Task First_paint_uses_the_themes_of_the_app()
+        => Assert.Contains("data-light=\"salespitch\" data-dark=\"salespitch-dark\"", await app.CreateClient().GetStringAsync("/", Token));
 
     [GeneratedRegex("""<[a-z][^<>]*?\s[A-Z]\w*="[^"]*"[^<>]*>""")]
     private static partial Regex CapitalisedAttribute();

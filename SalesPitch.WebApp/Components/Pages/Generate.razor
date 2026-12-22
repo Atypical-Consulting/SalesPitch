@@ -35,60 +35,38 @@
                         <Stack Spacing="5">
                             <!-- Product Name -->
                             <div class="form-group">
-                                <TextField Label="Product Name" 
-                                             @bind-Value="_request.Product" 
-                                             For="@(() => _request.Product)"
-                                             Variant="Variant.Outlined"
-                                             Required="true"
-                                             Adornment="Adornment.Start"
+                                <FormTextField Label="Product Name" 
+                                             @bind-Value="_request.Product"
                                              AdornmentIcon="@Icons.Material.Filled.Label"
                                              HelperText="Enter the name of your product or service"
                                              Class="enhanced-input" />
-                                <ValidationMessage For="@(() => _request.Product)" />
                             </div>
                             
                             <!-- Price -->
                             <div class="form-group">
-                                <TextField Label="Price" 
-                                             @bind-Value="_request.Price" 
-                                             For="@(() => _request.Price)"
-                                             Variant="Variant.Outlined"
-                                             Required="true"
-                                             Adornment="Adornment.Start"
+                                <FormTextField Label="Price" 
+                                             @bind-Value="_request.Price"
                                              AdornmentIcon="@Icons.Material.Filled.AttachMoney"
                                              HelperText="e.g., $99/month, €299, Free trial"
                                              Class="enhanced-input" />
-                                <ValidationMessage For="@(() => _request.Price)" />
                             </div>
                             
                             <!-- Features -->
                             <div class="form-group">
-                                <TextField Label="Key Features" 
-                                             @bind-Value="_request.Features" 
-                                             For="@(() => _request.Features)"
-                                             Variant="Variant.Outlined"
+                                <FormTextField Label="Key Features" 
+                                             @bind-Value="_request.Features"
                                              Lines="4"
-                                             Required="true"
-                                             Adornment="Adornment.Start"
-                                             AdornmentIcon="@Icons.Material.Filled.Star"
                                              HelperText="List the main features that make your product special"
                                              Class="enhanced-input" />
-                                <ValidationMessage For="@(() => _request.Features)" />
                             </div>
                             
                             <!-- Benefits -->
                             <div class="form-group">
-                                <TextField Label="Customer Benefits" 
-                                             @bind-Value="_request.Benefits" 
-                                             For="@(() => _request.Benefits)"
-                                             Variant="Variant.Outlined"
+                                <FormTextField Label="Customer Benefits" 
+                                             @bind-Value="_request.Benefits"
                                              Lines="4"
-                                             Required="true"
-                                             Adornment="Adornment.Start"
-                                             AdornmentIcon="@Icons.Material.Filled.TrendingUp"
                                              HelperText="Describe how customers will benefit from your product"
                                              Class="enhanced-input" />
-                                <ValidationMessage For="@(() => _request.Benefits)" />
                             </div>
                             
                             <!-- Framework Selection -->
@@ -278,6 +256,7 @@
 
     private void LoadDemoData()
     {
+        _request = new SalesPitchRequest();
         _request.Product = "Microsoft Power BI Premium";
         _request.Price = "16,90 € by user/month";
         _request.Features = "Multiple data sources, Interactive reporting, Custom dashboards, Sharing and collaboration, Integration with other Microsoft services, Real-time data updates, Security and data governance";

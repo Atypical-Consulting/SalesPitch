@@ -1,4 +1,5 @@
 @page "/generate-stream"
+@using SalesPitch.WebApp.Components.Shared
 @inject ISalesPitchService SalesPitchService
 @inject ISnackbar Snackbar
 @inject IJSRuntime JSRuntime
@@ -21,43 +22,27 @@
                     <DataAnnotationsValidator />
                     
                     <Stack Spacing="4">
-                        <TextField Label="Product Name" 
-                                     @bind-Value="_request.Product" 
-                                     For="@(() => _request.Product)"
-                                     Variant="Variant.Outlined"
-                                     Required="true"
+                        <FormTextField Label="Product Name" 
+                                     @bind-Value="_request.Product"
                                      Disabled="@_isGenerating"
                                      HelperText="Enter the name of your product or service" />
-                        <ValidationMessage For="@(() => _request.Product)" />
                         
-                        <TextField Label="Price" 
-                                     @bind-Value="_request.Price" 
-                                     For="@(() => _request.Price)"
-                                     Variant="Variant.Outlined"
-                                     Required="true"
+                        <FormTextField Label="Price" 
+                                     @bind-Value="_request.Price"
                                      Disabled="@_isGenerating"
                                      HelperText="e.g., $99/month, €299, Free trial" />
-                        <ValidationMessage For="@(() => _request.Price)" />
                         
-                        <TextField Label="Features" 
-                                     @bind-Value="_request.Features" 
-                                     For="@(() => _request.Features)"
-                                     Variant="Variant.Outlined"
+                        <FormTextField Label="Features" 
+                                     @bind-Value="_request.Features"
                                      Lines="3"
-                                     Required="true"
                                      Disabled="@_isGenerating"
                                      HelperText="List the key features of your product" />
-                        <ValidationMessage For="@(() => _request.Features)" />
                         
-                        <TextField Label="Benefits" 
-                                     @bind-Value="_request.Benefits" 
-                                     For="@(() => _request.Benefits)"
-                                     Variant="Variant.Outlined"
+                        <FormTextField Label="Benefits" 
+                                     @bind-Value="_request.Benefits"
                                      Lines="3"
-                                     Required="true"
                                      Disabled="@_isGenerating"
                                      HelperText="Describe the benefits your customers will gain" />
-                        <ValidationMessage For="@(() => _request.Benefits)" />
                         
                         <Select Label="Sales Framework" 
                                   @bind-Value="_request.Framework" 
@@ -292,6 +277,7 @@
 
     private void LoadDemoData()
     {
+        _request = new SalesPitchRequest();
         _request.Product = "Microsoft Power BI Premium";
         _request.Price = "16,90 € by user/month";
         _request.Features = "Multiple data sources, Interactive reporting, Custom dashboards, Sharing and collaboration, Integration with other Microsoft services, Real-time data updates, Security and data governance";
