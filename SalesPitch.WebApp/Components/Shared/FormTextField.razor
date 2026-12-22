@@ -1,0 +1,43 @@
+@using System.Linq.Expressions
+
+@* DaisyBlazor's TextField ignores the EditContext and drops characters typed during a round trip.
+   Blazor's own inputs do neither, so only the daisyUI look is reproduced here. *@
+<div class="fieldset w-full @Class">
+    <label class="label" for="@_id"><span class="label-text">@Label *</span></label>
+    @if (Lines > 1)
+    {
+        <InputTextArea id="@_id" class="@($"textarea textarea-bordered w-full {(Message is null ? "" : "textarea-error")}")"
+                       rows="@Lines" required disabled="@Disabled" aria-describedby="@($"{_id}-help")"
+                       Value="@Value" ValueChanged="ValueChanged" ValueExpression="ValueExpression" />
+    }
+    else
+    {
+        <label class="input input-bordered w-full flex items-center gap-2 @(Message is null ? "" : "input-error")">
+            @if (AdornmentIcon is not null)
+            {
+                <Icon Name="@AdornmentIcon" Size="Size.Small" />
+            }
+            <InputText id="@_id" class="grow" required disabled="@Disabled" aria-describedby="@($"{_id}-help")"
+                       Value="@Value" ValueChanged="ValueChanged" ValueExpression="ValueExpression" />
+        </label>
+    }
+    <span id="@($"{_id}-help")" class="label-text text-xs mt-1 @(Message is null ? "" : "text-error")">@(Message ?? HelperText)</span>
+</div>
+
+@code {
+    private readonly string _id = $"field-{Guid.NewGuid():N}";
+
+    [CascadingParameter] private EditContext Form { get; set; } = null!;
+
+    [Parameter, EditorRequired] public required string Label { get; set; }
+    [Parameter] public string Value { get; set; } = "";
+    [Parameter] public EventCallback<string> ValueChanged { get; set; }
+    [Parameter, EditorRequired] public required Expression<Func<string>> ValueExpression { get; set; }
+    [Parameter] public int Lines { get; set; } = 1;
+    [Parameter] public bool Disabled { get; set; }
+    [Parameter] public string? AdornmentIcon { get; set; }
+    [Parameter] public string? HelperText { get; set; }
+    [Parameter] public string? Class { get; set; }
+
+    private string? Message => Form.GetValidationMessages(FieldIdentifier.Create(ValueExpression)).FirstOrDefault();
+}

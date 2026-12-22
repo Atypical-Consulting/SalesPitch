@@ -400,3 +400,6 @@ FodyWeavers.xsd
 
 # local-ci: secrets for act, never committed
 .secrets
+
+# Compiled by DaisyBlazor from SalesPitch.WebApp/Styles/main.css
+SalesPitch.WebApp/wwwroot/css/app.css

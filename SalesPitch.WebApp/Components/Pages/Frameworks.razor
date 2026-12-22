@@ -3,172 +3,172 @@
 
 <PageTitle>Sales Frameworks - SalesPitch</PageTitle>
 
-<MudContainer MaxWidth="MaxWidth.ExtraLarge" Class="frameworks-page">
+<Container MaxWidth="MaxWidth.ExtraLarge" Class="frameworks-page">
     <!-- Page Header -->
-    <MudGrid Justify="Justify.Center" Class="mb-8">
-        <MudItem xs="12" lg="10">
+    <Grid Class="mb-8">
+        <Item xs="12" lg="10" Class="lg:col-start-2">
             <div class="page-header">
                 <div class="page-icon-container">
-                    <MudIcon Icon="Icons.Material.Filled.Psychology" Size="Size.Large" Class="page-icon" />
+                    <Icon Name="@Icons.Material.Filled.Psychology" Size="Size.Large" Class="page-icon" />
                 </div>
-                <MudText Typo="Typo.h3" Align="Align.Center" Class="page-title mb-4">
+                <Typography Typo="Typo.h3" Align="center" Class="page-title mb-4">
                     Sales Frameworks Guide
-                </MudText>
-                <MudText Typo="Typo.h6" Align="Align.Center" Color="Color.Secondary" Class="page-subtitle">
+                </Typography>
+                <Typography Typo="Typo.h6" Align="center" Color="Color.Secondary" Class="page-subtitle">
                     Master the art of persuasion with proven sales methodologies. Choose the right framework for your product and audience.
-                </MudText>
+                </Typography>
             </div>
-        </MudItem>
-    </MudGrid>
+        </Item>
+    </Grid>
 
     <!-- Quick Overview -->
-    <MudGrid Justify="Justify.Center" Class="mb-12">
-        <MudItem xs="12" lg="10">
-            <MudPaper Class="overview-card pa-8" Elevation="3">
-                <MudStack Spacing="4">
-                    <MudText Typo="Typo.h5" Class="overview-title">
-                        <MudIcon Icon="Icons.Material.Filled.Lightbulb" Class="mr-2" />
+    <Grid Class="mb-12">
+        <Item xs="12" lg="10" Class="lg:col-start-2">
+            <Paper Class="overview-card p-8" Elevation="3">
+                <Stack Spacing="4">
+                    <Typography Typo="Typo.h5" Class="overview-title">
+                        <Icon Name="@Icons.Material.Filled.Lightbulb" Class="mr-2" />
                         Why Use Sales Frameworks?
-                    </MudText>
-                    <MudText Typo="Typo.body1" Class="overview-text">
+                    </Typography>
+                    <Typography Typo="Typo.body1" Class="overview-text">
                         Sales frameworks provide structured approaches to crafting compelling messages that resonate with your audience. 
                         Each framework targets specific psychological triggers and customer needs, helping you convert prospects into customers more effectively.
-                    </MudText>
-                    <MudDivider />
-                    <MudGrid Spacing="4">
-                        <MudItem xs="12" md="4">
-                            <MudStack AlignItems="AlignItems.Center" Spacing="2">
-                                <MudIcon Icon="Icons.Material.Filled.Groups" Size="Size.Large" Color="Color.Primary" />
-                                <MudText Typo="Typo.h6" Align="Align.Center">11 Frameworks</MudText>
-                                <MudText Typo="Typo.body2" Align="Align.Center" Color="Color.Secondary">Proven methodologies</MudText>
-                            </MudStack>
-                        </MudItem>
-                        <MudItem xs="12" md="4">
-                            <MudStack AlignItems="AlignItems.Center" Spacing="2">
-                                <MudIcon Icon="Icons.Material.Filled.TrendingUp" Size="Size.Large" Color="Color.Success" />
-                                <MudText Typo="Typo.h6" Align="Align.Center">Higher Conversions</MudText>
-                                <MudText Typo="Typo.body2" Align="Align.Center" Color="Color.Secondary">Structured persuasion</MudText>
-                            </MudStack>
-                        </MudItem>
-                        <MudItem xs="12" md="4">
-                            <MudStack AlignItems="AlignItems.Center" Spacing="2">
-                                <MudIcon Icon="Icons.Material.Filled.Speed" Size="Size.Large" Color="Color.Warning" />
-                                <MudText Typo="Typo.h6" Align="Align.Center">Quick Results</MudText>
-                                <MudText Typo="Typo.body2" Align="Align.Center" Color="Color.Secondary">Instant framework selection</MudText>
-                            </MudStack>
-                        </MudItem>
-                    </MudGrid>
-                </MudStack>
-            </MudPaper>
-        </MudItem>
-    </MudGrid>
+                    </Typography>
+                    <Divider />
+                    <Grid Spacing="4">
+                        <Item xs="12" md="4">
+                            <Stack AlignItems="AlignItems.Center" Spacing="2">
+                                <Icon Name="@Icons.Material.Filled.Groups" Size="Size.Large" Color="Color.Primary" />
+                                <Typography Typo="Typo.h6" Align="center">11 Frameworks</Typography>
+                                <Typography Typo="Typo.body2" Align="center" Color="Color.Secondary">Proven methodologies</Typography>
+                            </Stack>
+                        </Item>
+                        <Item xs="12" md="4">
+                            <Stack AlignItems="AlignItems.Center" Spacing="2">
+                                <Icon Name="@Icons.Material.Filled.TrendingUp" Size="Size.Large" Color="Color.Success" />
+                                <Typography Typo="Typo.h6" Align="center">Higher Conversions</Typography>
+                                <Typography Typo="Typo.body2" Align="center" Color="Color.Secondary">Structured persuasion</Typography>
+                            </Stack>
+                        </Item>
+                        <Item xs="12" md="4">
+                            <Stack AlignItems="AlignItems.Center" Spacing="2">
+                                <Icon Name="@Icons.Material.Filled.Speed" Size="Size.Large" Color="Color.Warning" />
+                                <Typography Typo="Typo.h6" Align="center">Quick Results</Typography>
+                                <Typography Typo="Typo.body2" Align="center" Color="Color.Secondary">Instant framework selection</Typography>
+                            </Stack>
+                        </Item>
+                    </Grid>
+                </Stack>
+            </Paper>
+        </Item>
+    </Grid>
 
     <!-- Frameworks Grid -->
-    <MudGrid Spacing="6">
+    <Grid Spacing="6">
         @foreach (var framework in GetFrameworksInfo())
         {
-            <MudItem xs="12" lg="6">
-                <MudCard Class="framework-card h-100" Elevation="4">
-                    <MudCardContent Class="pa-6">
-                        <MudStack Spacing="4">
+            <Item xs="12" lg="6">
+                <Card Class="framework-card h-full" Elevation="4">
+                    <CardContent Class="p-6">
+                        <Stack Spacing="4">
                             <!-- Framework Header -->
-                            <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="3">
+                            <Stack Row="true" AlignItems="AlignItems.Center" Spacing="3">
                                 <div class="framework-icon-container">
-                                    <MudIcon Icon="@framework.Icon" Size="Size.Medium" Color="Color.Primary" />
+                                    <Icon Name="@framework.Icon" Size="Size.Medium" Color="Color.Primary" />
                                 </div>
-                                <MudStack Spacing="1">
-                                    <MudText Typo="Typo.h5" Class="framework-title">@framework.Name</MudText>
-                                    <MudText Typo="Typo.body2" Color="Color.Secondary">@framework.Acronym</MudText>
-                                </MudStack>
-                            </MudStack>
+                                <Stack Spacing="1">
+                                    <Typography Typo="Typo.h5" Class="framework-title">@framework.Name</Typography>
+                                    <Typography Typo="Typo.body2" Color="Color.Secondary">@framework.Acronym</Typography>
+                                </Stack>
+                            </Stack>
                             
-                            <MudDivider />
+                            <Divider />
                             
                             <!-- Description -->
-                            <MudText Typo="Typo.body1" Class="framework-description">
+                            <Typography Typo="Typo.body1" Class="framework-description">
                                 @framework.Description
-                            </MudText>
+                            </Typography>
                             
                             <!-- Best For Section -->
-                            <MudStack Spacing="2">
-                                <MudText Typo="Typo.subtitle1" Class="section-title">
-                                    <MudIcon Icon="Icons.Material.Filled.Star" Size="Size.Small" Class="mr-1" />
+                            <Stack Spacing="2">
+                                <Typography Typo="Typo.subtitle1" Class="section-title">
+                                    <Icon Name="@Icons.Material.Filled.Star" Size="Size.Small" Class="mr-1" />
                                     Best For:
-                                </MudText>
-                                <MudStack Spacing="1">
+                                </Typography>
+                                <Stack Spacing="1">
                                     @foreach (var useCase in framework.BestFor)
                                     {
-                                        <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="1">
-                                            <MudIcon Icon="Icons.Material.Filled.CheckCircle" Size="Size.Small" Color="Color.Success" />
-                                            <MudText Typo="Typo.body2">@useCase</MudText>
-                                        </MudStack>
+                                        <Stack Row="true" AlignItems="AlignItems.Center" Spacing="1">
+                                            <Icon Name="@Icons.Material.Filled.CheckCircle" Size="Size.Small" Color="Color.Success" />
+                                            <Typography Typo="Typo.body2">@useCase</Typography>
+                                        </Stack>
                                     }
-                                </MudStack>
-                            </MudStack>
+                                </Stack>
+                            </Stack>
                             
                             <!-- Structure Section -->
-                            <MudStack Spacing="2">
-                                <MudText Typo="Typo.subtitle1" Class="section-title">
-                                    <MudIcon Icon="Icons.Material.Filled.Architecture" Size="Size.Small" Class="mr-1" />
+                            <Stack Spacing="2">
+                                <Typography Typo="Typo.subtitle1" Class="section-title">
+                                    <Icon Name="@Icons.Material.Filled.Architecture" Size="Size.Small" Class="mr-1" />
                                     Structure:
-                                </MudText>
-                                <MudStack Spacing="1">
+                                </Typography>
+                                <Stack Spacing="1">
                                     @foreach (var step in framework.Structure)
                                     {
-                                        <MudPaper Class="structure-step pa-3" Elevation="1">
-                                            <MudText Typo="Typo.body2" Class="step-text">
+                                        <Paper Class="structure-step p-3" Elevation="1">
+                                            <Typography Typo="Typo.body2" Class="step-text">
                                                 <strong>@step.Title:</strong> @step.Description
-                                            </MudText>
-                                        </MudPaper>
+                                            </Typography>
+                                        </Paper>
                                     }
-                                </MudStack>
-                            </MudStack>
-                        </MudStack>
-                    </MudCardContent>
+                                </Stack>
+                            </Stack>
+                        </Stack>
+                    </CardContent>
                     
                     <!-- Action Footer -->
-                    <MudCardActions Class="pa-4 pt-0">
-                        <MudButton Variant="Variant.Filled" 
+                    <CardActions Class="p-4 pt-0">
+                        <Button Variant="Variant.Filled" 
                                   Color="Color.Primary" 
-                                  StartIcon="Icons.Material.Filled.AutoAwesome"
+                                  StartIcon="@Icons.Material.Filled.AutoAwesome"
                                   Class="framework-try-button"
                                   Href="@($"/generate?framework={framework.Framework}")">
                             Try @framework.Name
-                        </MudButton>
-                        <MudSpacer />
-                        <MudChip T="string" Text="@framework.Difficulty" 
+                        </Button>
+                        <Spacer />
+                        <Chip Text="@framework.Difficulty" 
                                 Color="@GetDifficultyColor(framework.Difficulty)" 
                                 Size="Size.Small" />
-                    </MudCardActions>
-                </MudCard>
-            </MudItem>
+                    </CardActions>
+                </Card>
+            </Item>
         }
-    </MudGrid>
+    </Grid>
 
     <!-- Call to Action -->
-    <MudGrid Justify="Justify.Center" Class="cta-section mt-16">
-        <MudItem xs="12" md="8">
-            <MudPaper Class="cta-container pa-8" Elevation="3">
-                <MudStack Spacing="6" AlignItems="AlignItems.Center">
-                    <MudText Typo="Typo.h4" Align="Align.Center" Class="cta-title">
+    <Grid Class="cta-section mt-16">
+        <Item xs="12" md="8" Class="md:col-start-3">
+            <Paper Class="cta-container p-8" Elevation="3">
+                <Stack Spacing="6" AlignItems="AlignItems.Center">
+                    <Typography Typo="Typo.h4" Align="center" Class="cta-title">
                         Ready to Create Your Perfect Sales Pitch?
-                    </MudText>
-                    <MudText Typo="Typo.body1" Align="Align.Center" Color="Color.Secondary">
+                    </Typography>
+                    <Typography Typo="Typo.body1" Align="center">
                         Choose a framework that matches your product and start generating compelling sales content with AI.
-                    </MudText>
-                    <MudButton Variant="Variant.Filled" 
+                    </Typography>
+                    <Button Variant="Variant.Filled" 
                               Color="Color.Primary" 
                               Size="Size.Large"
                               StartIcon="@Icons.Material.Filled.AutoAwesome"
                               Class="cta-final"
                               Href="/generate">
                         Start Generating Now
-                    </MudButton>
-                </MudStack>
-            </MudPaper>
-        </MudItem>
-    </MudGrid>
-</MudContainer>
+                    </Button>
+                </Stack>
+            </Paper>
+        </Item>
+    </Grid>
+</Container>
 
 @code {
     public class FrameworkInfo

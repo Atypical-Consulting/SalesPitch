@@ -3,10 +3,13 @@
   <PropertyGroup>
     <TargetFramework>net11.0</TargetFramework>
     <UserSecretsId>salespitch-webapp-secrets</UserSecretsId>
+    <DaisyBlazorBuildCss>true</DaisyBlazorBuildCss>
+    <!-- main.css imports from obj/, wherever the intermediate output goes. -->
+    <DaisyBlazorStylesDir>$(MSBuildProjectDirectory)/obj/daisyblazor/</DaisyBlazorStylesDir>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="MudBlazor" />
+    <PackageReference Include="DaisyBlazor.Components" />
     <PackageReference Include="OpenAI" />
     <PackageReference Include="Scrutor" />
   </ItemGroup>
