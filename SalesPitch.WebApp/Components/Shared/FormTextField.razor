@@ -1,21 +1,32 @@
 @using System.Linq.Expressions
 
-@* DaisyBlazor's TextField does not know the EditContext: this one reports edits to it and shows its messages. *@
-<TextField Label="@Label"
-           Value="@Value"
-           ValueChanged="OnChangedAsync"
-           Variant="Variant.Outlined"
-           Lines="@Lines"
-           Required="true"
-           Disabled="@Disabled"
-           Adornment="@(AdornmentIcon is null ? Adornment.None : Adornment.Start)"
-           AdornmentIcon="@AdornmentIcon"
-           HelperText="@HelperText"
-           Error="@(Message is not null)"
-           ErrorText="@Message"
-           Class="@Class" />
+@* DaisyBlazor's TextField ignores the EditContext and drops characters typed during a round trip.
+   Blazor's own inputs do neither, so only the daisyUI look is reproduced here. *@
+<div class="fieldset w-full @Class">
+    <label class="label" for="@_id"><span class="label-text">@Label *</span></label>
+    @if (Lines > 1)
+    {
+        <InputTextArea id="@_id" class="@($"textarea textarea-bordered w-full {(Message is null ? "" : "textarea-error")}")"
+                       rows="@Lines" required disabled="@Disabled" aria-describedby="@($"{_id}-help")"
+                       Value="@Value" ValueChanged="ValueChanged" ValueExpression="ValueExpression" />
+    }
+    else
+    {
+        <label class="input input-bordered w-full flex items-center gap-2 @(Message is null ? "" : "input-error")">
+            @if (AdornmentIcon is not null)
+            {
+                <Icon Name="@AdornmentIcon" Size="Size.Small" />
+            }
+            <InputText id="@_id" class="grow" required disabled="@Disabled" aria-describedby="@($"{_id}-help")"
+                       Value="@Value" ValueChanged="ValueChanged" ValueExpression="ValueExpression" />
+        </label>
+    }
+    <span id="@($"{_id}-help")" class="label-text text-xs mt-1 @(Message is null ? "" : "text-error")">@(Message ?? HelperText)</span>
+</div>
 
 @code {
+    private readonly string _id = $"field-{Guid.NewGuid():N}";
+
     [CascadingParameter] private EditContext Form { get; set; } = null!;
 
     [Parameter, EditorRequired] public required string Label { get; set; }
@@ -28,12 +39,5 @@
     [Parameter] public string? HelperText { get; set; }
     [Parameter] public string? Class { get; set; }
 
-    private FieldIdentifier Field => FieldIdentifier.Create(ValueExpression);
-    private string? Message => Form.GetValidationMessages(Field).FirstOrDefault();
-
-    private async Task OnChangedAsync(string value)
-    {
-        await ValueChanged.InvokeAsync(value);
-        Form.NotifyFieldChanged(Field);
-    }
+    private string? Message => Form.GetValidationMessages(FieldIdentifier.Create(ValueExpression)).FirstOrDefault();
 }
