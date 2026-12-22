@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-SalesPitch is a .NET 11.0 CLI application that generates professional sales pitches using OpenAI GPT-4o. The application supports multiple languages (English, French, German, Spanish) and implements 10 different sales frameworks (AIDA, PAS, USP, etc.).
+SalesPitch is a .NET 11.0 CLI application that generates professional sales pitches using OpenAI (`gpt-6-luna` by default, set by `OpenAIServiceOptions:Model`). The application supports multiple languages (English, French, German, Spanish) and implements 10 different sales frameworks (AIDA, PAS, USP, etc.).
 
 ## Common Commands
 
@@ -26,8 +26,8 @@ dotnet run build.cs -- compile
 # Build for development
 dotnet build --configuration Debug --project src/SalesPitch
 
-# Run tests (if any are added)
-dotnet test
+# Run tests
+dotnet run build.cs -- test
 
 # Publish for distribution
 dotnet publish src/SalesPitch --configuration Release --self-contained --runtime osx-x64
@@ -39,11 +39,10 @@ dotnet publish src/SalesPitch --configuration Release --self-contained --runtime
 - **Commands Layer** (`src/SalesPitch/Commands/`): Contains the main CLI command implementation using Spectre.Console.Cli
 - **Services Layer** (`src/SalesPitch/Services/Language/`): Language-specific services implementing `ILanguageService` for internationalization
 - **Infrastructure** (`src/SalesPitch/Infrastructure/`): Dependency injection adapters for Spectre.Console
-- **Extensions** (`src/SalesPitch/Extensions/`): Helper methods for OpenAI API responses
 
 ### Key Technologies
 - **Spectre.Console**: Rich console UI framework for CLI interactions
-- **Betalgo.Ranul.OpenAI**: OpenAI API integration
+- **OpenAI**: official OpenAI SDK, `ChatClient`
 - **Microsoft.Extensions.DependencyInjection**: Dependency injection container
 - **Isotope**: Build automation (`build.cs`)
 

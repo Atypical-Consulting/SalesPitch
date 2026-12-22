@@ -1,77 +1,58 @@
-using Betalgo.Ranul.OpenAI.Interfaces;
-using Betalgo.Ranul.OpenAI.ObjectModels;
-using Betalgo.Ranul.OpenAI.ObjectModels.RequestModels;
-using Betalgo.Ranul.OpenAI.ObjectModels.ResponseModels;
+using System.ClientModel;
+using System.Runtime.CompilerServices;
+using OpenAI.Chat;
 using SalesPitch.WebApp.Models;
 
 namespace SalesPitch.WebApp.Services;
 
-public class SalesPitchService : ISalesPitchService
+public class SalesPitchService(ChatClient chatClient) : ISalesPitchService
 {
-    private readonly IOpenAIService _openAiService;
-
-    public SalesPitchService(IOpenAIService openAiService)
-    {
-        _openAiService = openAiService;
-    }
-
     public async Task<string> GenerateSalesPitchAsync(SalesPitchRequest request, CancellationToken cancellationToken = default)
     {
-        var systemMessage = GetSystemMessage();
-        var userPrompt = GetUserPrompt(request);
+        ChatCompletion completion = await chatClient.CompleteChatAsync(GetMessages(request), cancellationToken: cancellationToken);
 
-        var chatRequest = new ChatCompletionCreateRequest
-        {
-            Messages = new List<ChatMessage>
-            {
-                ChatMessage.FromSystem(systemMessage),
-                ChatMessage.FromUser(userPrompt)
-            }
-        };
-        
-        var completionResult = await _openAiService.ChatCompletion.CreateCompletion(chatRequest, "gpt-4o");
+        string pitch = string.Concat(completion.Content.Select(part => part.Text));
 
-        if (!completionResult.Successful)
-        {
-            throw new InvalidOperationException($"OpenAI API error: {completionResult.Error?.Message}");
-        }
-
-        return completionResult.Choices.FirstOrDefault()?.Message.Content ?? "No response generated.";
+        return pitch.Length > 0 && completion.FinishReason == ChatFinishReason.Stop
+            ? pitch
+            : throw Incomplete(completion.FinishReason);
     }
 
-    public async Task<IAsyncEnumerable<string>> GenerateSalesPitchStreamAsync(SalesPitchRequest request, CancellationToken cancellationToken = default)
+    public Task<IAsyncEnumerable<string>> GenerateSalesPitchStreamAsync(SalesPitchRequest request, CancellationToken cancellationToken = default)
+        => Task.FromResult(StreamResponse(request, cancellationToken));
+
+    private async IAsyncEnumerable<string> StreamResponse(SalesPitchRequest request, [EnumeratorCancellation] CancellationToken cancellationToken)
     {
-        var systemMessage = GetSystemMessage();
-        var userPrompt = GetUserPrompt(request);
+        AsyncCollectionResult<StreamingChatCompletionUpdate> updates =
+            chatClient.CompleteChatStreamingAsync(GetMessages(request), cancellationToken: cancellationToken);
 
-        var chatRequest = new ChatCompletionCreateRequest
+        ChatFinishReason? finishReason = null;
+
+        await foreach (StreamingChatCompletionUpdate update in updates)
         {
-            Messages = new List<ChatMessage>
-            {
-                ChatMessage.FromSystem(systemMessage),
-                ChatMessage.FromUser(userPrompt)
-            }
-        };
-        
-        var completionResult = _openAiService.ChatCompletion.CreateCompletionAsStream(chatRequest, "gpt-4o");
+            finishReason ??= update.FinishReason;
 
-        return await Task.FromResult(StreamResponse(completionResult));
-    }
-
-    private static async IAsyncEnumerable<string> StreamResponse(IAsyncEnumerable<ChatCompletionCreateResponse> stream)
-    {
-        await foreach (var response in stream)
-        {
-            if (response.Successful && response.Choices?.Count > 0)
+            foreach (ChatMessageContentPart part in update.ContentUpdate)
             {
-                var content = response.Choices[0].Delta?.Content;
-                if (!string.IsNullOrEmpty(content))
+                if (!string.IsNullOrEmpty(part.Text))
                 {
-                    yield return content;
+                    yield return part.Text;
                 }
             }
         }
+
+        // The SDK does not throw when OpenAI reports an error inside a started stream.
+        if (finishReason != ChatFinishReason.Stop)
+        {
+            throw Incomplete(finishReason);
+        }
     }
+
+    private static InvalidOperationException Incomplete(ChatFinishReason? finishReason)
+        => new($"The pitch is incomplete ({finishReason?.ToString() ?? "stream interrupted"}).");
+
+    private static ChatMessage[] GetMessages(SalesPitchRequest request)
+        => [new SystemChatMessage(GetSystemMessage()), new UserChatMessage(GetUserPrompt(request))];
 
     private static string GetSystemMessage()
     {

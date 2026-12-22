@@ -1,8 +1,5 @@
-using Betalgo.Ranul.OpenAI.Interfaces;
-using Betalgo.Ranul.OpenAI.ObjectModels;
-using Betalgo.Ranul.OpenAI.ObjectModels.RequestModels;
-using Betalgo.Ranul.OpenAI.ObjectModels.ResponseModels;
-using SalesPitch.Extensions;
+using System.ClientModel;
+using OpenAI.Chat;
 using SalesPitch.Services.Language;
 using Spectre.Console;
 using Spectre.Console.Cli;
@@ -11,26 +8,26 @@ namespace SalesPitch.Commands;
 
 /// <summary>
 ///     This C# class defines a SalesPitchCommand class that represents a command-line interface (CLI)
-///     command for generating sales pitches. It uses OpenAI GPT-3 for generating the content and
+///     command for generating sales pitches. It uses OpenAI for generating the content and
 ///     the Spectre.Console library for creating a user-friendly CLI.
 /// </summary>
 // ReSharper disable once ClassNeverInstantiated.Global
 public sealed class SalesPitchCommand
     : AsyncCommand<SalesPitchSettings>
 {
-    private readonly IOpenAIService _openAIService;
+    private readonly ChatClient _chatClient;
     private readonly SpectreLanguageServiceFactory _spectreLanguageServiceFactory;
     
     /// <summary>
     ///     Initializes a new instance of the <see cref="SalesPitchCommand"/> class.
     /// </summary>
-    /// <param name="openAIService">The OpenAI GPT-3 service that is used for generating the sales pitch.</param>
+    /// <param name="chatClient">The OpenAI chat client that is used for generating the sales pitch.</param>
     /// <param name="spectreLanguageServiceFactory">The Spectre.Console language service factory that is used for creating the language service.</param>
     public SalesPitchCommand(
-        IOpenAIService openAIService,
+        ChatClient chatClient,
         SpectreLanguageServiceFactory spectreLanguageServiceFactory)
     {
-        _openAIService = openAIService;
+        _chatClient = chatClient;
         _spectreLanguageServiceFactory = spectreLanguageServiceFactory;
     }
 
@@ -88,38 +85,40 @@ public sealed class SalesPitchCommand
             new Rule("[red]Prompt[/]").LeftJustified());
         AnsiConsole.WriteLine();
 
-        // Prepare a request for the OpenAI GPT-3 API
-        ChatCompletionCreateRequest request = new()
+        ChatMessage[] messages =
+        [
+            new SystemChatMessage(languageService.GetChatGPTSetupSystemMessage()),
+            new UserChatMessage(languageService.GetChatGPTUserPrompt(settings))
+        ];
+
+        try
         {
-            Messages = new List<ChatMessage>
+            ChatFinishReason? finishReason = null;
+
+            // Display the generated sales pitch as it arrives
+            await foreach (StreamingChatCompletionUpdate update in
+                _chatClient.CompleteChatStreamingAsync(messages, cancellationToken: cancellationToken))
             {
-                ChatMessage.FromSystem(languageService.GetChatGPTSetupSystemMessage()),
-                ChatMessage.FromUser(languageService.GetChatGPTUserPrompt(settings))
-            }
-        };
-        
-        // Send the request and process the response
-        var completionResult = 
-            _openAIService.ChatCompletion
-                .CreateCompletionAsStream(request, Models.Chatgpt_4o_latest);
-        
-        await foreach (ChatCompletionCreateResponse completion in completionResult)
-        {
-            if (completion.Successful)
-            {
-                // Display the generated sales pitch character by character
-                AnsiConsole.Write(completion.GetContent());
-            }
-            else
-            {
-                if (completion.Error == null)
+                finishReason ??= update.FinishReason;
+
+                foreach (ChatMessageContentPart part in update.ContentUpdate)
                 {
-                    throw new Exception("Unknown Error");
+                    AnsiConsole.Write(part.Text);
                 }
-        
-                AnsiConsole.WriteLine(completion.GetError());
+            }
+
+            // The SDK does not throw when OpenAI reports an error inside a started stream.
+            if (finishReason != ChatFinishReason.Stop)
+            {
+                AnsiConsole.WriteLine();
+                AnsiConsole.WriteLine($"The pitch is incomplete ({finishReason?.ToString() ?? "stream interrupted"}).");
                 return 1;
             }
+        }
+        catch (ClientResultException exception)
+        {
+            AnsiConsole.WriteLine(exception.Message);
+            return 1;
         }
 
         return 0;

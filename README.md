@@ -46,7 +46,7 @@ Writing compelling, tailored sales pitches for every prospect is time-consuming.
 
 ## The Solution
 
-**SalesPitch** uses OpenAI GPT-4 to generate tailored, professional sales pitches from minimal input via an interactive CLI. Choose from 10 proven sales frameworks, pick your target language, describe your product, and get a polished pitch in seconds.
+**SalesPitch** uses OpenAI to generate tailored, professional sales pitches from minimal input via an interactive CLI. Choose from 10 proven sales frameworks, pick your target language, describe your product, and get a polished pitch in seconds.
 
 ```sh
 dotnet run --configuration Release --project src/SalesPitch
@@ -55,12 +55,12 @@ dotnet run --configuration Release --project src/SalesPitch
 # 1. Select a language (French, English, German, Spanish)
 # 2. Choose a sales framework (AIDA, PAS, USP, etc.)
 # 3. Describe your product
-# 4. Receive a tailored sales pitch powered by GPT-4
+# 4. Receive a tailored sales pitch powered by OpenAI
 ```
 
 ## Features
 
-- [x] AI-powered pitch generation using OpenAI GPT-4o
+- [x] AI-powered pitch generation using OpenAI, with a configurable model (`gpt-6-luna` by default)
 - [x] 10 proven sales pitch frameworks (AIDA, PAS, USP, Features-Benefits, Storytelling, WIIFM, Youtility, FAB, HHE, SUSPENSE)
 - [x] Multi-language support (French, English, German, Spanish)
 - [x] Interactive CLI powered by Spectre.Console
@@ -72,7 +72,7 @@ dotnet run --configuration Release --project src/SalesPitch
 | Layer | Technology |
 |-------|-----------|
 | Runtime | .NET 11.0 |
-| AI | OpenAI GPT-4 via [Betalgo.Ranul.OpenAI](https://github.com/betalgo/openai) 9.x |
+| AI | OpenAI via the official [OpenAI](https://github.com/openai/openai-dotnet) package 2.x |
 | CLI | [Spectre.Console](https://spectreconsole.net/) 0.57 |
 | DI | [Scrutor](https://github.com/khellang/Scrutor) 7.x |
 | Build | [Isotope](https://github.com/Atypical-Consulting/Isotope) |
@@ -102,8 +102,9 @@ Set your OpenAI API key using .NET user secrets (recommended):
 ```bash
 cd src/SalesPitch
 dotnet user-secrets set "OpenAIServiceOptions:ApiKey" "<your_openai_api_key>"
-dotnet user-secrets set "OpenAIServiceOptions:Organization" "<your_organization_id>"
 ```
+
+`OpenAIServiceOptions:Organization` and `OpenAIServiceOptions:Model` are optional; the model defaults to `gpt-6-luna`.
 
 Or create an `appsettings.json` file in the project root:
 
@@ -111,7 +112,7 @@ Or create an `appsettings.json` file in the project root:
 {
   "OpenAIServiceOptions": {
     "ApiKey": "<your_openai_api_key>",
-    "Organization": "<your_organization_id>"
+    "Model": "gpt-6-luna"
   }
 }
 ```
@@ -148,8 +149,8 @@ The interactive CLI will guide you through several steps to generate a sales pit
                        │
                        ▼
 ┌─────────────────────────────────────────────────┐
-│              OpenAI GPT-4 API                    │
-│         (Betalgo.Ranul.OpenAI SDK)               │
+│              OpenAI API                          │
+│         (official OpenAI SDK)                    │
 └──────────────────────┬──────────────────────────┘
                        │
                        ▼
@@ -225,9 +226,9 @@ This project follows the [Conventional Commits](https://www.conventionalcommits.
 ## Acknowledgments
 
 - Inspired by [Write A Great Chat GPT Sales Pitch in 5 Steps](https://txtly.ai/write-a-chat-gpt-sales-pitch/)
-- [OpenAI](https://openai.com/) — GPT-4 language model
+- [OpenAI](https://openai.com/) — language model
 - [Spectre.Console](https://spectreconsole.net/) — Beautiful CLI framework for .NET
-- [Betalgo.OpenAI](https://github.com/betalgo/openai) — .NET SDK for OpenAI
+- [openai-dotnet](https://github.com/openai/openai-dotnet) — official .NET SDK for OpenAI
 
 ---
 
