@@ -54,7 +54,7 @@ public class FrenchLanguageService : ILanguageService
             SalesPitchFramework.SUSPENSE
                 => $"{framework} (Surprise, Originalité, Détails spécifiques, Promesse, Excitation, Nouveauté, Histoire)",
             SalesPitchFramework.Pixar
-                => $"{framework} (Il était une fois… Chaque jour… Un jour… À cause de cela… À cause de cela… Jusqu'au jour où…)",
+                => $"{framework} (Il était une fois… Chaque jour… Un jour… Grâce à cela… Grâce à cela… Jusqu'au jour où…)",
             _ => throw new ArgumentOutOfRangeException(nameof(framework), framework, null)
         };
 

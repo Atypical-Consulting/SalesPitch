@@ -2,6 +2,7 @@ using System.ClientModel;
 using System.ClientModel.Primitives;
 using System.Net;
 using System.Text;
+using System.Text.Json;
 using OpenAI;
 using OpenAI.Chat;
 using SalesPitch.WebApp.Models;
@@ -99,8 +100,8 @@ public class SalesPitchServiceTests
 
         await stub.Service().GenerateSalesPitchAsync(new SalesPitchRequest { Framework = SalesPitchFramework.Pixar }, Token);
 
-        Assert.Contains("Once upon a time", stub.RequestBody);
-        Assert.Contains("Until finally", stub.RequestBody);
+        string prompt = JsonDocument.Parse(stub.RequestBody).RootElement.GetProperty("messages")[1].GetProperty("content").GetString()!;
+        Assert.Contains("Once upon a time… Every day… One day… Because of that… Because of that… Until finally…", prompt);
     }
 
     [Fact]
