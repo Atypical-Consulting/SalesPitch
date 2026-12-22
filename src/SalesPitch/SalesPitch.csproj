@@ -7,10 +7,11 @@
     </PropertyGroup>
 
     <ItemGroup>
-      <PackageReference Include="Betalgo.Ranul.OpenAI" />
       <PackageReference Include="Microsoft.Extensions.Configuration" />
       <PackageReference Include="Microsoft.Extensions.Configuration.Json" />
       <PackageReference Include="Microsoft.Extensions.Configuration.UserSecrets" />
+      <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+      <PackageReference Include="OpenAI" />
       <PackageReference Include="Scrutor" />
       <PackageReference Include="Spectre.Console" />
       <PackageReference Include="Spectre.Console.Analyzer">

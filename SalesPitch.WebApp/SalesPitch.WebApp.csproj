@@ -6,8 +6,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Betalgo.Ranul.OpenAI" />
     <PackageReference Include="MudBlazor" />
+    <PackageReference Include="OpenAI" />
     <PackageReference Include="Scrutor" />
   </ItemGroup>
 
