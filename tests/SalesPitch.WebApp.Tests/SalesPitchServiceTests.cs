@@ -104,6 +104,20 @@ public class SalesPitchServiceTests
         Assert.Contains("Once upon a time… Every day… One day… Because of that… Because of that… Until finally…", prompt);
     }
 
+    [Theory]
+    [InlineData(SupportedLanguage.English)]
+    [InlineData(SupportedLanguage.French)]
+    [InlineData(SupportedLanguage.German)]
+    [InlineData(SupportedLanguage.Spanish)]
+    public async Task Asks_for_the_pitch_in_the_selected_language(SupportedLanguage language)
+    {
+        OpenAiStub stub = new(HttpStatusCode.OK, "application/json", Completion);
+
+        await stub.Service().GenerateSalesPitchAsync(new SalesPitchRequest { Language = language }, Token);
+
+        Assert.Contains($"Write the whole pitch in {language}", stub.RequestBody);
+    }
+
     [Fact]
     public void Every_framework_has_a_display_name()
         => Assert.All(Enum.GetValues<SalesPitchFramework>(), framework => Assert.NotEmpty(framework.DisplayName()));

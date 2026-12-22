@@ -66,6 +66,7 @@ public class SalesPitchService(ChatClient chatClient) : ISalesPitchService
             Your focus should predominantly be on highlighting the product's challenges and advantages, 
             using compelling headlines to draw in the audience.
             The output must be print-ready without any instructions.
+            Write the whole pitch in {request.Language}, including the headlines and any wording taken from the framework.
 
             Product Details:
             Name : {request.Product}
