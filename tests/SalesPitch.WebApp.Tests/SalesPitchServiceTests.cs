@@ -48,6 +48,49 @@ public class SalesPitchServiceTests
     }
 
     [Fact]
+    public async Task Says_so_when_the_completion_is_empty()
+    {
+        OpenAiStub stub = new(HttpStatusCode.OK, "application/json", Completion.Replace("Buy it.", ""));
+
+        Assert.Equal("No response generated.", await stub.Service().GenerateSalesPitchAsync(s_request, Token));
+    }
+
+    [Fact]
+    public async Task Reports_a_stream_that_ends_before_the_pitch_is_complete()
+    {
+        const string interrupted = """
+            data: {"id":"1","object":"chat.completion.chunk","created":1,"model":"m","choices":[{"index":0,"delta":{"content":"Buy"}}]}
+
+            data: {"error":{"message":"server overloaded"}}
+
+            data: [DONE]
+
+
+            """;
+        SalesPitchService service = new OpenAiStub(HttpStatusCode.OK, "text/event-stream", interrupted).Service();
+
+        await Assert.ThrowsAsync<InvalidOperationException>(async () =>
+        {
+            await foreach (string _ in await service.GenerateSalesPitchStreamAsync(s_request, Token))
+            {
+            }
+        });
+    }
+
+    [Fact]
+    public async Task Stops_the_stream_when_cancelled()
+    {
+        SalesPitchService service = new OpenAiStub(HttpStatusCode.OK, "text/event-stream", Stream).Service();
+
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(async () =>
+        {
+            await foreach (string _ in await service.GenerateSalesPitchStreamAsync(s_request, new CancellationToken(canceled: true)))
+            {
+            }
+        });
+    }
+
+    [Fact]
     public async Task Streams_the_chunks_in_order()
     {
         OpenAiStub stub = new(HttpStatusCode.OK, "text/event-stream", Stream);
@@ -59,6 +102,8 @@ public class SalesPitchServiceTests
         }
 
         Assert.Equal(["Buy", " it."], chunks);
+        Assert.Contains("expert copywriter", stub.RequestBody);
+        Assert.Contains("Widget", stub.RequestBody);
     }
 
     [Fact]
