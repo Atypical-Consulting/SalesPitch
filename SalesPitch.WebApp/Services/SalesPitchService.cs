@@ -11,7 +11,11 @@ public class SalesPitchService(ChatClient chatClient) : ISalesPitchService
     {
         ChatCompletion completion = await chatClient.CompleteChatAsync(GetMessages(request), cancellationToken: cancellationToken);
 
-        return string.Concat(completion.Content.Select(part => part.Text));
+        string pitch = string.Concat(completion.Content.Select(part => part.Text));
+
+        return pitch.Length > 0 && completion.FinishReason == ChatFinishReason.Stop
+            ? pitch
+            : throw Incomplete(completion.FinishReason);
     }
 
     public Task<IAsyncEnumerable<string>> GenerateSalesPitchStreamAsync(SalesPitchRequest request, CancellationToken cancellationToken = default)
@@ -22,8 +26,12 @@ public class SalesPitchService(ChatClient chatClient) : ISalesPitchService
         AsyncCollectionResult<StreamingChatCompletionUpdate> updates =
             chatClient.CompleteChatStreamingAsync(GetMessages(request), cancellationToken: cancellationToken);
 
+        ChatFinishReason? finishReason = null;
+
         await foreach (StreamingChatCompletionUpdate update in updates)
         {
+            finishReason ??= update.FinishReason;
+
             foreach (ChatMessageContentPart part in update.ContentUpdate)
             {
                 if (!string.IsNullOrEmpty(part.Text))
@@ -32,7 +40,16 @@ public class SalesPitchService(ChatClient chatClient) : ISalesPitchService
                 }
             }
         }
+
+        // The SDK does not throw when OpenAI reports an error inside a started stream.
+        if (finishReason != ChatFinishReason.Stop)
+        {
+            throw Incomplete(finishReason);
+        }
     }
+
+    private static InvalidOperationException Incomplete(ChatFinishReason? finishReason)
+        => new($"The pitch is incomplete ({finishReason?.ToString() ?? "stream interrupted"}).");
 
     private static ChatMessage[] GetMessages(SalesPitchRequest request)
         => [new SystemChatMessage(GetSystemMessage()), new UserChatMessage(GetUserPrompt(request))];

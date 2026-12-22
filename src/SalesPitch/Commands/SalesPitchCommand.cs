@@ -93,14 +93,26 @@ public sealed class SalesPitchCommand
 
         try
         {
+            ChatFinishReason? finishReason = null;
+
             // Display the generated sales pitch as it arrives
             await foreach (StreamingChatCompletionUpdate update in
                 _chatClient.CompleteChatStreamingAsync(messages, cancellationToken: cancellationToken))
             {
+                finishReason ??= update.FinishReason;
+
                 foreach (ChatMessageContentPart part in update.ContentUpdate)
                 {
                     AnsiConsole.Write(part.Text);
                 }
+            }
+
+            // The SDK does not throw when OpenAI reports an error inside a started stream.
+            if (finishReason != ChatFinishReason.Stop)
+            {
+                AnsiConsole.WriteLine();
+                AnsiConsole.WriteLine($"The pitch is incomplete ({finishReason?.ToString() ?? "stream interrupted"}).");
+                return 1;
             }
         }
         catch (ClientResultException exception)

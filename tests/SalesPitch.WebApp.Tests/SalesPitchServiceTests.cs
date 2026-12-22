@@ -47,6 +47,51 @@ public class SalesPitchServiceTests
         Assert.Contains("Widget", stub.RequestBody);
     }
 
+    [Theory]
+    [InlineData("Buy it.", "")]
+    [InlineData("\"finish_reason\":\"stop\"", "\"finish_reason\":\"length\"")]
+    public async Task Reports_an_empty_or_truncated_completion(string text, string replacement)
+    {
+        OpenAiStub stub = new(HttpStatusCode.OK, "application/json", Completion.Replace(text, replacement));
+
+        await Assert.ThrowsAsync<InvalidOperationException>(() => stub.Service().GenerateSalesPitchAsync(s_request, Token));
+    }
+
+    [Fact]
+    public async Task Reports_a_stream_that_ends_before_the_pitch_is_complete()
+    {
+        const string interrupted = """
+            data: {"id":"1","object":"chat.completion.chunk","created":1,"model":"m","choices":[{"index":0,"delta":{"content":"Buy"}}]}
+
+            data: {"error":{"message":"server overloaded"}}
+
+            data: [DONE]
+
+
+            """;
+        SalesPitchService service = new OpenAiStub(HttpStatusCode.OK, "text/event-stream", interrupted).Service();
+
+        await Assert.ThrowsAsync<InvalidOperationException>(async () =>
+        {
+            await foreach (string _ in await service.GenerateSalesPitchStreamAsync(s_request, Token))
+            {
+            }
+        });
+    }
+
+    [Fact]
+    public async Task Stops_the_stream_when_cancelled()
+    {
+        SalesPitchService service = new OpenAiStub(HttpStatusCode.OK, "text/event-stream", Stream).Service();
+
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(async () =>
+        {
+            await foreach (string _ in await service.GenerateSalesPitchStreamAsync(s_request, new CancellationToken(canceled: true)))
+            {
+            }
+        });
+    }
+
     [Fact]
     public async Task Describes_the_Pixar_structure_in_the_prompt()
     {
@@ -74,6 +119,8 @@ public class SalesPitchServiceTests
         }
 
         Assert.Equal(["Buy", " it."], chunks);
+        Assert.Contains("expert copywriter", stub.RequestBody);
+        Assert.Contains("Widget", stub.RequestBody);
     }
 
     [Fact]
