@@ -1,0 +1,52 @@
+@import "tailwindcss";
+@import "../obj/daisyblazor/preset-core.css";
+
+@source "../Components/**/*.{razor,cs}";
+
+@plugin "../obj/daisyblazor/daisyui-theme.mjs" {
+    name: "salespitch";
+    default: true;
+    color-scheme: light;
+    --color-base-100: #ffffff;
+    --color-base-200: #f8fafc;
+    --color-base-300: #e2e8f0;
+    --color-base-content: #0f172a;
+    --color-primary: #6366f1;
+    --color-primary-content: #ffffff;
+    --color-secondary: #8b5cf6;
+    --color-secondary-content: #ffffff;
+    --color-info: #3b82f6;
+    --color-info-content: #ffffff;
+    --color-success: #10b981;
+    --color-success-content: #0f172a;
+    --color-warning: #f59e0b;
+    --color-warning-content: #0f172a;
+    --color-error: #ef4444;
+    --color-error-content: #ffffff;
+    --radius-box: 12px;
+    --radius-field: 12px;
+}
+
+@plugin "../obj/daisyblazor/daisyui-theme.mjs" {
+    name: "salespitch-dark";
+    prefersdark: true;
+    color-scheme: dark;
+    --color-base-100: #1e293b;
+    --color-base-200: #0f172a;
+    --color-base-300: #475569;
+    --color-base-content: #f8fafc;
+    --color-primary: #818cf8;
+    --color-primary-content: #0f172a;
+    --color-secondary: #a78bfa;
+    --color-secondary-content: #0f172a;
+    --color-info: #60a5fa;
+    --color-info-content: #0f172a;
+    --color-success: #34d399;
+    --color-success-content: #0f172a;
+    --color-warning: #fbbf24;
+    --color-warning-content: #0f172a;
+    --color-error: #f87171;
+    --color-error-content: #0f172a;
+    --radius-box: 12px;
+    --radius-field: 12px;
+}

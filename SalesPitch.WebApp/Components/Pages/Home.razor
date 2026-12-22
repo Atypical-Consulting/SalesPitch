@@ -1,195 +1,195 @@
-﻿@page "/"
+@page "/"
 
 <PageTitle>SalesPitch - AI-Powered Sales Pitch Generator</PageTitle>
 
 <div class="hero-section">
-    <MudContainer MaxWidth="MaxWidth.ExtraLarge">
+    <Container MaxWidth="MaxWidth.ExtraLarge">
         <!-- Hero Section -->
-        <MudGrid Justify="Justify.Center" Class="mb-16">
-            <MudItem xs="12" lg="10" xl="8">
-                <MudPaper Class="hero-card pa-12" Elevation="4">
-                    <MudStack Spacing="8" AlignItems="AlignItems.Center">
+        <Grid Class="mb-16">
+            <Item xs="12" lg="10" xl="8" Class="lg:col-start-2 xl:col-start-3">
+                <Paper Class="hero-card p-12" Elevation="4">
+                    <Stack Spacing="8" AlignItems="AlignItems.Center">
                         <!-- Hero Icon with Gradient Background -->
                         <div class="hero-icon-container">
-                            <MudIcon Icon="Icons.Material.Filled.AutoAwesome" Size="Size.Large" Class="hero-icon" />
+                            <Icon Name="@Icons.Material.Filled.AutoAwesome" Size="Size.Large" Class="hero-icon" />
                         </div>
                         
                         <!-- Hero Title -->
-                        <MudStack Spacing="4" AlignItems="AlignItems.Center">
-                            <MudText Typo="Typo.h2" Align="Align.Center" Class="hero-title">
+                        <Stack Spacing="4" AlignItems="AlignItems.Center">
+                            <Typography Typo="Typo.h2" Align="center" Class="hero-title">
                                 Transform Ideas into
                                 <span class="gradient-text">Powerful Sales Pitches</span>
-                            </MudText>
+                            </Typography>
                             
-                            <MudText Typo="Typo.h6" Align="Align.Center" Color="Color.Secondary" Class="hero-subtitle">
+                            <Typography Typo="Typo.h6" Align="center" Color="Color.Secondary" Class="hero-subtitle">
                                 AI-Powered Sales Pitch Generator using OpenAI
-                            </MudText>
-                        </MudStack>
+                            </Typography>
+                        </Stack>
                         
                         <!-- Hero Description -->
-                        <MudText Typo="Typo.body1" Align="Align.Center" Class="hero-description">
+                        <Typography Typo="Typo.body1" Align="center" Class="hero-description">
                             Create compelling, professional sales pitches in seconds using proven frameworks 
                             and the power of artificial intelligence. Support for multiple languages and 
                             sales methodologies that convert prospects into customers.
-                        </MudText>
+                        </Typography>
                         
                         <!-- CTA Buttons -->
-                        <MudStack Row="true" Spacing="4" Justify="Justify.Center" Class="hero-buttons">
-                            <MudButton Variant="Variant.Filled" 
+                        <Stack Row="true" Wrap="true" Spacing="4" Justify="Justify.Center" Class="hero-buttons">
+                            <Button Variant="Variant.Filled" 
                                       Color="Color.Primary" 
                                       StartIcon="@Icons.Material.Filled.AutoAwesome" 
                                       Size="Size.Large"
                                       Class="cta-primary"
                                       Href="/generate">
                                 Generate Pitch
-                            </MudButton>
-                            <MudButton Variant="Variant.Outlined" 
+                            </Button>
+                            <Button Variant="Variant.Outlined" 
                                       Color="Color.Primary" 
                                       StartIcon="@Icons.Material.Filled.Rocket" 
                                       Size="Size.Large"
                                       Class="cta-secondary"
                                       Href="/demo">
                                 Try Demo
-                            </MudButton>
-                            <MudButton Variant="Variant.Text" 
+                            </Button>
+                            <Button Variant="Variant.Text" 
                                       Color="Color.Secondary" 
                                       StartIcon="@Icons.Material.Filled.Psychology" 
                                       Size="Size.Large"
                                       Href="/frameworks">
                                 Learn Frameworks
-                            </MudButton>
-                        </MudStack>
-                    </MudStack>
-                </MudPaper>
-            </MudItem>
-        </MudGrid>
+                            </Button>
+                        </Stack>
+                    </Stack>
+                </Paper>
+            </Item>
+        </Grid>
 
         <!-- Features Section -->
-        <MudGrid Spacing="6" Class="features-section">
-            <MudItem xs="12">
-                <MudText Typo="Typo.h4" Align="Align.Center" Class="section-title mb-8">
+        <Grid Spacing="6" Class="features-section">
+            <Item xs="12">
+                <Typography Typo="Typo.h4" Class="section-title mb-8 justify-center">
                     Why Choose SalesPitch?
-                </MudText>
-            </MudItem>
+                </Typography>
+            </Item>
             
-            <MudItem xs="12" md="4">
-                <MudCard Class="feature-card h-100" Elevation="3">
-                    <MudCardContent Class="pa-8">
-                        <MudStack Spacing="4" AlignItems="AlignItems.Center">
+            <Item xs="12" md="4">
+                <Card Class="feature-card h-full" Elevation="3">
+                    <CardContent Class="p-8">
+                        <Stack Spacing="4" AlignItems="AlignItems.Center">
                             <div class="feature-icon-container">
-                                <MudIcon Icon="Icons.Material.Filled.Psychology" Size="Size.Large" Color="Color.Primary" />
+                                <Icon Name="@Icons.Material.Filled.Psychology" Size="Size.Large" Color="Color.Primary" />
                             </div>
-                            <MudText Typo="Typo.h6" Align="Align.Center" Class="feature-title">
+                            <Typography Typo="Typo.h6" Align="center" Class="feature-title">
                                 11 Proven Frameworks
-                            </MudText>
-                            <MudText Typo="Typo.body2" Align="Align.Center" Class="feature-description">
+                            </Typography>
+                            <Typography Typo="Typo.body2" Align="center" Class="feature-description">
                                 Choose from AIDA, PAS, USP, Storytelling, WIIFM, Youtility, FAB, HHE, SUSPENSE, Pixar, 
                                 and Features-Benefits frameworks
-                            </MudText>
-                            <MudChip T="string" Text="Proven Methods" Color="Color.Primary" Size="Size.Small" />
-                        </MudStack>
-                    </MudCardContent>
-                </MudCard>
-            </MudItem>
+                            </Typography>
+                            <Chip Text="Proven Methods" Color="Color.Primary" Size="Size.Small" />
+                        </Stack>
+                    </CardContent>
+                </Card>
+            </Item>
             
-            <MudItem xs="12" md="4">
-                <MudCard Class="feature-card h-100" Elevation="3">
-                    <MudCardContent Class="pa-8">
-                        <MudStack Spacing="4" AlignItems="AlignItems.Center">
+            <Item xs="12" md="4">
+                <Card Class="feature-card h-full" Elevation="3">
+                    <CardContent Class="p-8">
+                        <Stack Spacing="4" AlignItems="AlignItems.Center">
                             <div class="feature-icon-container">
-                                <MudIcon Icon="Icons.Material.Filled.Language" Size="Size.Large" Color="Color.Success" />
+                                <Icon Name="@Icons.Material.Filled.Language" Size="Size.Large" Color="Color.Success" />
                             </div>
-                            <MudText Typo="Typo.h6" Align="Align.Center" Class="feature-title">
+                            <Typography Typo="Typo.h6" Align="center" Class="feature-title">
                                 Global Reach
-                            </MudText>
-                            <MudText Typo="Typo.body2" Align="Align.Center" Class="feature-description">
+                            </Typography>
+                            <Typography Typo="Typo.body2" Align="center" Class="feature-description">
                                 Generate pitches in English, French, German, and Spanish with 
                                 native-quality results and cultural context
-                            </MudText>
-                            <MudChip T="string" Text="4 Languages" Color="Color.Success" Size="Size.Small" />
-                        </MudStack>
-                    </MudCardContent>
-                </MudCard>
-            </MudItem>
+                            </Typography>
+                            <Chip Text="4 Languages" Color="Color.Success" Size="Size.Small" />
+                        </Stack>
+                    </CardContent>
+                </Card>
+            </Item>
             
-            <MudItem xs="12" md="4">
-                <MudCard Class="feature-card h-100" Elevation="3">
-                    <MudCardContent Class="pa-8">
-                        <MudStack Spacing="4" AlignItems="AlignItems.Center">
+            <Item xs="12" md="4">
+                <Card Class="feature-card h-full" Elevation="3">
+                    <CardContent Class="p-8">
+                        <Stack Spacing="4" AlignItems="AlignItems.Center">
                             <div class="feature-icon-container">
-                                <MudIcon Icon="Icons.Material.Filled.Bolt" Size="Size.Large" Color="Color.Warning" />
+                                <Icon Name="@Icons.Material.Filled.Bolt" Size="Size.Large" Color="Color.Warning" />
                             </div>
-                            <MudText Typo="Typo.h6" Align="Align.Center" Class="feature-title">
+                            <Typography Typo="Typo.h6" Align="center" Class="feature-title">
                                 Live Generation
-                            </MudText>
-                            <MudText Typo="Typo.body2" Align="Align.Center" Class="feature-description">
+                            </Typography>
+                            <Typography Typo="Typo.body2" Align="center" Class="feature-description">
                                 Watch your sales pitch generate in real-time with streaming AI responses 
                                 and instant feedback
-                            </MudText>
-                            <MudChip T="string" Text="Real-time" Color="Color.Warning" Size="Size.Small" />
-                        </MudStack>
-                    </MudCardContent>
-                </MudCard>
-            </MudItem>
-        </MudGrid>
+                            </Typography>
+                            <Chip Text="Real-time" Color="Color.Warning" Size="Size.Small" />
+                        </Stack>
+                    </CardContent>
+                </Card>
+            </Item>
+        </Grid>
 
         <!-- Stats Section -->
-        <MudGrid Justify="Justify.Center" Class="stats-section mt-16">
-            <MudItem xs="12" lg="10">
-                <MudPaper Class="stats-container pa-8" Elevation="2">
-                    <MudGrid Spacing="6">
-                        <MudItem xs="6" md="3">
-                            <MudStack AlignItems="AlignItems.Center" Spacing="2">
-                                <MudText Typo="Typo.h3" Class="stats-number">@(Enum.GetValues<SalesPitchFramework>().Length)</MudText>
-                                <MudText Typo="Typo.body2" Color="Color.Secondary">Frameworks</MudText>
-                            </MudStack>
-                        </MudItem>
-                        <MudItem xs="6" md="3">
-                            <MudStack AlignItems="AlignItems.Center" Spacing="2">
-                                <MudText Typo="Typo.h3" Class="stats-number">4</MudText>
-                                <MudText Typo="Typo.body2" Color="Color.Secondary">Languages</MudText>
-                            </MudStack>
-                        </MudItem>
-                        <MudItem xs="6" md="3">
-                            <MudStack AlignItems="AlignItems.Center" Spacing="2">
-                                <MudText Typo="Typo.h3" Class="stats-number">750</MudText>
-                                <MudText Typo="Typo.body2" Color="Color.Secondary">Max Words</MudText>
-                            </MudStack>
-                        </MudItem>
-                        <MudItem xs="6" md="3">
-                            <MudStack AlignItems="AlignItems.Center" Spacing="2">
-                                <MudText Typo="Typo.h3" Class="stats-number">∞</MudText>
-                                <MudText Typo="Typo.body2" Color="Color.Secondary">Possibilities</MudText>
-                            </MudStack>
-                        </MudItem>
-                    </MudGrid>
-                </MudPaper>
-            </MudItem>
-        </MudGrid>
+        <Grid Class="stats-section mt-16">
+            <Item xs="12" lg="10" Class="lg:col-start-2">
+                <Paper Class="stats-container p-8" Elevation="2">
+                    <Grid Spacing="6">
+                        <Item xs="6" md="3">
+                            <Stack AlignItems="AlignItems.Center" Spacing="2">
+                                <Typography Typo="Typo.h3" Class="stats-number">@(Enum.GetValues<SalesPitchFramework>().Length)</Typography>
+                                <Typography Typo="Typo.body2" Color="Color.Secondary">Frameworks</Typography>
+                            </Stack>
+                        </Item>
+                        <Item xs="6" md="3">
+                            <Stack AlignItems="AlignItems.Center" Spacing="2">
+                                <Typography Typo="Typo.h3" Class="stats-number">4</Typography>
+                                <Typography Typo="Typo.body2" Color="Color.Secondary">Languages</Typography>
+                            </Stack>
+                        </Item>
+                        <Item xs="6" md="3">
+                            <Stack AlignItems="AlignItems.Center" Spacing="2">
+                                <Typography Typo="Typo.h3" Class="stats-number">750</Typography>
+                                <Typography Typo="Typo.body2" Color="Color.Secondary">Max Words</Typography>
+                            </Stack>
+                        </Item>
+                        <Item xs="6" md="3">
+                            <Stack AlignItems="AlignItems.Center" Spacing="2">
+                                <Typography Typo="Typo.h3" Class="stats-number">∞</Typography>
+                                <Typography Typo="Typo.body2" Color="Color.Secondary">Possibilities</Typography>
+                            </Stack>
+                        </Item>
+                    </Grid>
+                </Paper>
+            </Item>
+        </Grid>
 
         <!-- CTA Section -->
-        <MudGrid Justify="Justify.Center" Class="cta-section mt-16">
-            <MudItem xs="12" md="8">
-                <MudPaper Class="cta-container pa-8" Elevation="3">
-                    <MudStack Spacing="6" AlignItems="AlignItems.Center">
-                        <MudText Typo="Typo.h4" Align="Align.Center" Class="cta-title">
+        <Grid Class="cta-section mt-16">
+            <Item xs="12" md="8" Class="md:col-start-3">
+                <Paper Class="cta-container p-8" Elevation="3">
+                    <Stack Spacing="6" AlignItems="AlignItems.Center">
+                        <Typography Typo="Typo.h4" Align="center" Class="cta-title">
                             Ready to Create Your First Sales Pitch?
-                        </MudText>
-                        <MudText Typo="Typo.body1" Align="Align.Center" Color="Color.Secondary">
+                        </Typography>
+                        <Typography Typo="Typo.body1" Align="center">
                             Join thousands of professionals who trust SalesPitch for their sales content needs.
-                        </MudText>
-                        <MudButton Variant="Variant.Filled" 
+                        </Typography>
+                        <Button Variant="Variant.Filled" 
                                   Color="Color.Primary" 
                                   Size="Size.Large"
                                   StartIcon="@Icons.Material.Filled.AutoAwesome"
                                   Class="cta-final"
                                   Href="/generate">
                             Get Started Now
-                        </MudButton>
-                    </MudStack>
-                </MudPaper>
-            </MudItem>
-        </MudGrid>
-    </MudContainer>
+                        </Button>
+                    </Stack>
+                </Paper>
+            </Item>
+        </Grid>
+    </Container>
 </div>
 

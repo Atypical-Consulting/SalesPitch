@@ -1,43 +1,45 @@
-﻿@page "/generate-stream"
+@page "/generate-stream"
 @inject ISalesPitchService SalesPitchService
 @inject ISnackbar Snackbar
 @inject IJSRuntime JSRuntime
 
 <PageTitle>Generate Sales Pitch - Live Streaming</PageTitle>
 
-<MudContainer MaxWidth="MaxWidth.ExtraLarge">
-    <MudText Typo="Typo.h4" Class="mb-6">Generate Sales Pitch - Live Stream</MudText>
+<Container MaxWidth="MaxWidth.ExtraLarge">
+    <Typography Typo="Typo.h4" Class="mb-6">Generate Sales Pitch - Live Stream</Typography>
     
-    <MudAlert Severity="Severity.Info" Class="mb-6">
-        <MudText>Watch your sales pitch generate in real-time with AI streaming responses!</MudText>
-    </MudAlert>
+    <Alert Severity="Severity.Info" Class="mb-6">
+        <Typography>Watch your sales pitch generate in real-time with AI streaming responses!</Typography>
+    </Alert>
     
-    <MudGrid>
-        <MudItem xs="12" lg="6">
-            <MudPaper Class="pa-6" Elevation="3">
-                <MudText Typo="Typo.h6" Class="mb-4">Product Information</MudText>
+    <Grid>
+        <Item xs="12" lg="6">
+            <Paper Class="p-6" Elevation="3">
+                <Typography Typo="Typo.h6" Class="mb-4">Product Information</Typography>
                 
-                <EditForm Model="@_request" OnValidSubmit="@HandleValidSubmit">
+                <EditForm Model="@_request" OnValidSubmit="@HandleValidSubmit" novalidate>
                     <DataAnnotationsValidator />
                     
-                    <MudStack Spacing="4">
-                        <MudTextField Label="Product Name" 
+                    <Stack Spacing="4">
+                        <TextField Label="Product Name" 
                                      @bind-Value="_request.Product" 
                                      For="@(() => _request.Product)"
                                      Variant="Variant.Outlined"
                                      Required="true"
                                      Disabled="@_isGenerating"
                                      HelperText="Enter the name of your product or service" />
+                        <ValidationMessage For="@(() => _request.Product)" />
                         
-                        <MudTextField Label="Price" 
+                        <TextField Label="Price" 
                                      @bind-Value="_request.Price" 
                                      For="@(() => _request.Price)"
                                      Variant="Variant.Outlined"
                                      Required="true"
                                      Disabled="@_isGenerating"
                                      HelperText="e.g., $99/month, €299, Free trial" />
+                        <ValidationMessage For="@(() => _request.Price)" />
                         
-                        <MudTextField Label="Features" 
+                        <TextField Label="Features" 
                                      @bind-Value="_request.Features" 
                                      For="@(() => _request.Features)"
                                      Variant="Variant.Outlined"
@@ -45,8 +47,9 @@
                                      Required="true"
                                      Disabled="@_isGenerating"
                                      HelperText="List the key features of your product" />
+                        <ValidationMessage For="@(() => _request.Features)" />
                         
-                        <MudTextField Label="Benefits" 
+                        <TextField Label="Benefits" 
                                      @bind-Value="_request.Benefits" 
                                      For="@(() => _request.Benefits)"
                                      Variant="Variant.Outlined"
@@ -54,156 +57,157 @@
                                      Required="true"
                                      Disabled="@_isGenerating"
                                      HelperText="Describe the benefits your customers will gain" />
+                        <ValidationMessage For="@(() => _request.Benefits)" />
                         
-                        <MudSelect Label="Sales Framework" 
+                        <Select Label="Sales Framework" 
                                   @bind-Value="_request.Framework" 
                                   Variant="Variant.Outlined"
-                                  Disabled="@_isGenerating"
-                                  AnchorOrigin="Origin.BottomCenter">
+                                  Disabled="@_isGenerating">
                             @foreach (var framework in Enum.GetValues<SalesPitchFramework>())
                             {
-                                <MudSelectItem Value="@framework">@framework.DisplayName()</MudSelectItem>
+                                <SelectItem Value="@framework">@framework.DisplayName()</SelectItem>
                             }
-                        </MudSelect>
+                        </Select>
                         
-                        <MudSelect Label="Language" 
+                        <Select Label="Language" 
                                   @bind-Value="_request.Language" 
                                   Variant="Variant.Outlined"
-                                  Disabled="@_isGenerating"
-                                  AnchorOrigin="Origin.BottomCenter">
+                                  Disabled="@_isGenerating">
                             @foreach (var language in Enum.GetValues<SupportedLanguage>())
                             {
-                                <MudSelectItem Value="@language">@language.ToString()</MudSelectItem>
+                                <SelectItem Value="@language">@language.ToString()</SelectItem>
                             }
-                        </MudSelect>
+                        </Select>
                         
-                        <MudSwitch @bind-Value="_request.IsDemo" 
+                        <Switch @bind-Value="_request.IsDemo" 
                                   Label="Use Demo Data" 
                                   Color="Color.Primary"
-                                  Disabled="@_isGenerating"
-                                  UnCheckedColor="Color.Default" />
+                                  Disabled="@_isGenerating" />
                         
-                        <MudStack Row="true" Spacing="3" Class="mt-4">
-                            <MudButton ButtonType="ButtonType.Submit" 
+                        <Stack Row="true" Wrap="true" Spacing="3" Class="mt-4">
+                            <Button ButtonType="ButtonType.Submit" 
                                       Variant="Variant.Filled" 
                                       Color="Color.Primary"
                                       StartIcon="@Icons.Material.Filled.Stream"
                                       Disabled="@_isGenerating">
                                 @(_isGenerating ? "Streaming..." : "Start Streaming")
-                            </MudButton>
+                            </Button>
                             
                             @if (_isGenerating)
                             {
-                                <MudButton Variant="Variant.Outlined" 
+                                <Button Variant="Variant.Outlined" 
                                           Color="Color.Error"
                                           StartIcon="@Icons.Material.Filled.Stop"
                                           OnClick="@StopStreaming">
                                     Stop
-                                </MudButton>
+                                </Button>
                             }
                             else
                             {
-                                <MudButton Variant="Variant.Outlined" 
+                                <Button Variant="Variant.Outlined" 
                                           Color="Color.Secondary"
                                           StartIcon="@Icons.Material.Filled.Clear"
                                           OnClick="@ClearForm">
                                     Clear
-                                </MudButton>
+                                </Button>
                                 
-                                <MudButton Variant="Variant.Text" 
+                                <Button Variant="Variant.Text" 
                                           Color="Color.Info"
                                           StartIcon="@Icons.Material.Filled.AutoFixHigh"
                                           OnClick="@LoadDemoData">
                                     Load Demo
-                                </MudButton>
+                                </Button>
                             }
-                        </MudStack>
-                    </MudStack>
+                        </Stack>
+                    </Stack>
                 </EditForm>
-            </MudPaper>
-        </MudItem>
+            </Paper>
+        </Item>
         
-        <MudItem xs="12" lg="6">
-            <MudPaper Class="pa-6" Elevation="3" Style="min-height: 600px;">
-                <MudStack Spacing="3">
-                    <MudStack Row="true" Justify="Justify.SpaceBetween" AlignItems="AlignItems.Center">
-                        <MudText Typo="Typo.h6">Live Sales Pitch Generation</MudText>
-                        <MudStack Row="true" Spacing="2">
+        <Item xs="12" lg="6">
+            <Paper Class="p-6" Elevation="3" Style="min-height: 600px;">
+                <Stack Spacing="3">
+                    <Stack Row="true" Justify="Justify.SpaceBetween" AlignItems="AlignItems.Center">
+                        <Typography Typo="Typo.h6">Live Sales Pitch Generation</Typography>
+                        <Stack Row="true" Spacing="2">
                             @if (!string.IsNullOrEmpty(_streamedContent) && !_isGenerating)
                             {
-                                <MudIconButton Icon="@Icons.Material.Filled.ContentCopy" 
+                                <IconButton Icon="@Icons.Material.Filled.ContentCopy" 
                                               Color="Color.Primary"
                                               OnClick="@CopyToClipboard"
-                                              title="Copy to clipboard" />
+                                              Title="Copy to clipboard" />
                             }
                             @if (_isGenerating)
                             {
-                                <MudChip T="string" Text="@($"Words: {_wordCount}")" 
+                                <Chip Text="@($"Words: {_wordCount}")" 
                                         Color="Color.Info" 
                                         Size="Size.Small" />
                             }
-                        </MudStack>
-                    </MudStack>
+                        </Stack>
+                    </Stack>
                     
                     @if (_isGenerating)
                     {
-                        <MudStack Spacing="3">
-                            <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="2">
-                                <MudProgressCircular Color="Color.Primary" Size="Size.Small" Indeterminate="true" />
-                                <MudText Typo="Typo.body2" Color="Color.Primary">
+                        <Stack Spacing="3">
+                            <Stack Row="true" AlignItems="AlignItems.Center" Spacing="2">
+                                <ProgressCircular Color="Color.Primary" Size="Size.Small" Indeterminate="true" />
+                                <Typography Typo="Typo.body2" Color="Color.Primary">
                                     Streaming live... (@_request.Framework.DisplayName())
-                                </MudText>
-                            </MudStack>
+                                </Typography>
+                            </Stack>
                             
-                            <MudPaper Class="pa-4" Elevation="1" Style="background-color: var(--mud-palette-background-grey); max-height: 500px; overflow-y: auto;">
-                                <MudText Typo="Typo.body1" Style="white-space: pre-wrap; line-height: 1.6;" id="streaming-content">
+                            <Paper id="streaming-content" Class="p-4" Elevation="1" Style="background-color: var(--color-base-200); max-height: 500px; overflow-y: auto;">
+                                <Typography Typo="Typo.body1" Style="white-space: pre-wrap; line-height: 1.6;">
                                     @_streamedContent
                                     @if (_isGenerating)
                                     {
                                         <span class="blinking-cursor">|</span>
                                     }
-                                </MudText>
-                            </MudPaper>
-                        </MudStack>
+                                </Typography>
+                            </Paper>
+                        </Stack>
                     }
                     else if (!string.IsNullOrEmpty(_streamedContent))
                     {
-                        <MudStack Spacing="3">
-                            <MudChip T="string" Text="@($"Framework: {_request.Framework.DisplayName()} • Words: {_wordCount}")" 
+                        <Stack Spacing="3">
+                            <Chip Text="@($"Framework: {_request.Framework.DisplayName()} • Words: {_wordCount}")" 
                                     Color="Color.Success" 
                                     Size="Size.Small" />
                             
-                            <MudPaper Class="pa-4" Elevation="1" Style="background-color: var(--mud-palette-background-grey); max-height: 500px; overflow-y: auto;">
-                                <MudText Typo="Typo.body1" Style="white-space: pre-wrap; line-height: 1.6;">
+                            <Paper Class="p-4" Elevation="1" Style="background-color: var(--color-base-200); max-height: 500px; overflow-y: auto;">
+                                <Typography Typo="Typo.body1" Style="white-space: pre-wrap; line-height: 1.6;">
                                     @_streamedContent
-                                </MudText>
-                            </MudPaper>
+                                </Typography>
+                            </Paper>
                             
-                            <MudAlert Severity="Severity.Success" Class="mt-2">
-                                <MudText>Generation completed successfully!</MudText>
-                            </MudAlert>
-                        </MudStack>
+                            @if (_isComplete)
+                            {
+                                <Alert Severity="Severity.Success" Class="mt-2">
+                                    <Typography>Generation completed successfully!</Typography>
+                                </Alert>
+                            }
+                        </Stack>
                     }
                     else
                     {
-                        <MudStack AlignItems="AlignItems.Center" Spacing="3" Class="pa-8">
-                            <MudIcon Icon="@Icons.Material.Filled.Stream" Size="Size.Large" Color="Color.Primary" />
-                            <MudText Typo="Typo.h6" Align="Align.Center">Ready for live generation?</MudText>
-                            <MudText Typo="Typo.body1" Color="Color.Secondary" Align="Align.Center">
+                        <Stack AlignItems="AlignItems.Center" Spacing="3" Class="p-8">
+                            <Icon Name="@Icons.Material.Filled.Stream" Size="Size.Large" Color="Color.Primary" />
+                            <Typography Typo="Typo.h6" Align="center">Ready for live generation?</Typography>
+                            <Typography Typo="Typo.body1" Color="Color.Secondary" Align="center">
                                 Fill out the form and click "Start Streaming" to watch your sales pitch generate in real-time.
-                            </MudText>
-                        </MudStack>
+                            </Typography>
+                        </Stack>
                     }
-                </MudStack>
-            </MudPaper>
-        </MudItem>
-    </MudGrid>
-</MudContainer>
+                </Stack>
+            </Paper>
+        </Item>
+    </Grid>
+</Container>
 
 <style>
     .blinking-cursor {
         animation: blink 1s infinite;
-        color: var(--mud-palette-primary);
+        color: var(--color-primary);
         font-weight: bold;
     }
 </style>
@@ -212,6 +216,7 @@
     private SalesPitchRequest _request = new();
     private string _streamedContent = string.Empty;
     private bool _isGenerating;
+    private bool _isComplete;
     private int _wordCount;
     private CancellationTokenSource? _cancellationTokenSource;
 
@@ -222,6 +227,7 @@
         try
         {
             _isGenerating = true;
+            _isComplete = false;
             _streamedContent = string.Empty;
             _wordCount = 0;
             _cancellationTokenSource = new CancellationTokenSource();
@@ -251,6 +257,7 @@
             
             if (!_cancellationTokenSource.Token.IsCancellationRequested && !string.IsNullOrEmpty(_streamedContent))
             {
+                _isComplete = true;
                 Snackbar.Add("Sales pitch generation completed!", Severity.Success);
             }
         }

@@ -40,6 +40,10 @@ dotnet publish src/SalesPitch --configuration Release --self-contained --runtime
 - **Services Layer** (`src/SalesPitch/Services/Language/`): Language-specific services implementing `ILanguageService` for internationalization
 - **Infrastructure** (`src/SalesPitch/Infrastructure/`): Dependency injection adapters for Spectre.Console
 
+### Web App (`SalesPitch.WebApp/`)
+- Blazor Server UI on **DaisyBlazor**. Its components pass unknown parameters through as HTML attributes, so a wrong parameter name compiles: `PageTests` catches it.
+- `Styles/main.css` declares the `salespitch` and `salespitch-dark` themes. The build compiles it to `wwwroot/css/app.css` (not committed) and downloads the Tailwind CLI the first time.
+
 ### Key Technologies
 - **Spectre.Console**: Rich console UI framework for CLI interactions
 - **OpenAI**: official OpenAI SDK, `ChatClient`

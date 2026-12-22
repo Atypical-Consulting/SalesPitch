@@ -1,28 +1,28 @@
-﻿<MudPaper Class="@($"form-card {Class}")" Elevation="@Elevation">
-    <MudStack Spacing="6">
+<Paper Class="@($"form-card {Class}")" Elevation="@Elevation">
+    <Stack Spacing="6">
         @if (!string.IsNullOrEmpty(Title))
         {
             <div class="form-header">
                 @if (!string.IsNullOrEmpty(Icon))
                 {
-                    <MudIcon Icon="@Icon" Size="Size.Medium" Color="Color.Primary" Class="form-icon" />
+                    <Icon Name="@Icon" Size="Size.Medium" Color="Color.Primary" Class="form-icon" />
                 }
-                <MudStack Spacing="2">
-                    <MudText Typo="Typo.h5" Class="form-title">@Title</MudText>
+                <Stack Spacing="2">
+                    <Typography Typo="Typo.h5" Class="form-title">@Title</Typography>
                     @if (!string.IsNullOrEmpty(Subtitle))
                     {
-                        <MudText Typo="Typo.body2" Color="Color.Secondary" Class="form-subtitle">@Subtitle</MudText>
+                        <Typography Typo="Typo.body2" Color="Color.Secondary" Class="form-subtitle">@Subtitle</Typography>
                     }
-                </MudStack>
+                </Stack>
             </div>
-            <MudDivider />
+            <Divider />
         }
         
         <div class="form-content">
             @ChildContent
         </div>
-    </MudStack>
-</MudPaper>
+    </Stack>
+</Paper>
 
 @code {
     [Parameter] public string? Title { get; set; }

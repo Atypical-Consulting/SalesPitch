@@ -3,10 +3,11 @@
   <PropertyGroup>
     <TargetFramework>net11.0</TargetFramework>
     <UserSecretsId>salespitch-webapp-secrets</UserSecretsId>
+    <DaisyBlazorBuildCss>true</DaisyBlazorBuildCss>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="MudBlazor" />
+    <PackageReference Include="DaisyBlazor.Components" />
     <PackageReference Include="OpenAI" />
     <PackageReference Include="Scrutor" />
   </ItemGroup>

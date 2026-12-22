@@ -74,6 +74,7 @@ dotnet run --configuration Release --project src/SalesPitch
 | Runtime | .NET 11.0 |
 | AI | OpenAI via the official [OpenAI](https://github.com/openai/openai-dotnet) package 2.x |
 | CLI | [Spectre.Console](https://spectreconsole.net/) 0.57 |
+| Web UI | Blazor with [DaisyBlazor](https://github.com/phmatray/daisyblazor) 0.12 (Tailwind CSS 4, daisyUI 5) |
 | DI | [Scrutor](https://github.com/khellang/Scrutor) 7.x |
 | Build | [Isotope](https://github.com/Atypical-Consulting/Isotope) |
 

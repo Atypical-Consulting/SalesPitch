@@ -1,5 +1,5 @@
 using System.ClientModel;
-using MudBlazor.Services;
+using DaisyBlazor;
 using OpenAI;
 using OpenAI.Chat;
 using SalesPitch.WebApp.Components;
@@ -11,8 +11,8 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 
-// Add MudBlazor services
-builder.Services.AddMudServices();
+// Add DaisyBlazor services
+builder.Services.AddDaisyBlazor();
 
 // Add the OpenAI chat client
 var openAI = builder.Configuration.GetSection("OpenAIServiceOptions");
@@ -24,7 +24,6 @@ builder.Services.AddSingleton(new ChatClient(
 
 // Add application services
 builder.Services.AddScoped<ISalesPitchService, SalesPitchService>();
-builder.Services.AddSingleton<ThemeService>();
 
 var app = builder.Build();
 

@@ -1,0 +1,16 @@
+@implements IDisposable
+
+<IconButton Icon="@(Theme.IsDarkMode ? Icons.Material.Filled.LightMode : Icons.Material.Filled.DarkMode)"
+            Color="Color.Inherit"
+            OnClick="@(() => Theme.SetThemeAsync(Theme.IsDarkMode ? "salespitch" : "salespitch-dark"))"
+            Title="Toggle dark mode" />
+
+@code {
+    [CascadingParameter] public required ThemeProvider Theme { get; set; }
+
+    protected override void OnInitialized() => Theme.ThemeChanged += Refresh;
+
+    public void Dispose() => Theme.ThemeChanged -= Refresh;
+
+    private void Refresh() => InvokeAsync(StateHasChanged);
+}
