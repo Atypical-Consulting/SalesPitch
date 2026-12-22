@@ -47,12 +47,14 @@ public class SalesPitchServiceTests
         Assert.Contains("Widget", stub.RequestBody);
     }
 
-    [Fact]
-    public async Task Says_so_when_the_completion_is_empty()
+    [Theory]
+    [InlineData("Buy it.", "")]
+    [InlineData("\"finish_reason\":\"stop\"", "\"finish_reason\":\"length\"")]
+    public async Task Reports_an_empty_or_truncated_completion(string text, string replacement)
     {
-        OpenAiStub stub = new(HttpStatusCode.OK, "application/json", Completion.Replace("Buy it.", ""));
+        OpenAiStub stub = new(HttpStatusCode.OK, "application/json", Completion.Replace(text, replacement));
 
-        Assert.Equal("No response generated.", await stub.Service().GenerateSalesPitchAsync(s_request, Token));
+        await Assert.ThrowsAsync<InvalidOperationException>(() => stub.Service().GenerateSalesPitchAsync(s_request, Token));
     }
 
     [Fact]
