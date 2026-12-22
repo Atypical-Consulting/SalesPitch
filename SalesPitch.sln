@@ -13,6 +13,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{0AB3BF05
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SalesPitch.WebApp.Tests", "tests\SalesPitch.WebApp.Tests\SalesPitch.WebApp.Tests.csproj", "{E1011533-817E-4230-8146-4F4685FCC9AA}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SalesPitch.Tests", "tests\SalesPitch.Tests\SalesPitch.Tests.csproj", "{90F4EFA6-E4FC-4CFD-8CA7-878D2C3C2EF2}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -31,6 +33,10 @@ Global
 		{E1011533-817E-4230-8146-4F4685FCC9AA}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{E1011533-817E-4230-8146-4F4685FCC9AA}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{E1011533-817E-4230-8146-4F4685FCC9AA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{90F4EFA6-E4FC-4CFD-8CA7-878D2C3C2EF2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{90F4EFA6-E4FC-4CFD-8CA7-878D2C3C2EF2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{90F4EFA6-E4FC-4CFD-8CA7-878D2C3C2EF2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{90F4EFA6-E4FC-4CFD-8CA7-878D2C3C2EF2}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -38,5 +44,6 @@ Global
 	GlobalSection(NestedProjects) = preSolution
 		{E30A32F3-F3CA-4498-817B-1BEE0A2BBFD4} = {214D50EF-1A14-40EA-A439-14E9B9B0B00A}
 		{E1011533-817E-4230-8146-4F4685FCC9AA} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
+		{90F4EFA6-E4FC-4CFD-8CA7-878D2C3C2EF2} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
 	EndGlobalSection
 EndGlobal

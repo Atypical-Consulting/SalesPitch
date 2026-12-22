@@ -124,5 +124,17 @@ public enum SalesPitchFramework
     ///     * High-end fashion or luxury products
     ///     * Next-generation gaming or entertainment products
     /// </remarks>
-    SUSPENSE
+    SUSPENSE,
+    
+    /// <summary>
+    ///     Pixar (Once upon a time… Every day… One day… Because of that… Because of that… Until finally…)
+    ///     The six-sentence story structure used at Pixar: a situation, the event that changes it, its consequences and the resolution.
+    /// </summary>
+    /// <remarks>
+    ///     * Product launches
+    ///     * Start-up or vision pitches
+    ///     * Customer success stories
+    ///     * Products that replace a frustrating routine
+    /// </remarks>
+    Pixar
 }

@@ -2,6 +2,7 @@ using System.ClientModel;
 using System.ClientModel.Primitives;
 using System.Net;
 using System.Text;
+using System.Text.Json;
 using OpenAI;
 using OpenAI.Chat;
 using SalesPitch.WebApp.Models;
@@ -91,6 +92,21 @@ public class SalesPitchServiceTests
             }
         });
     }
+
+    [Fact]
+    public async Task Describes_the_Pixar_structure_in_the_prompt()
+    {
+        OpenAiStub stub = new(HttpStatusCode.OK, "application/json", Completion);
+
+        await stub.Service().GenerateSalesPitchAsync(new SalesPitchRequest { Framework = SalesPitchFramework.Pixar }, Token);
+
+        string prompt = JsonDocument.Parse(stub.RequestBody).RootElement.GetProperty("messages")[1].GetProperty("content").GetString()!;
+        Assert.Contains("Once upon a time… Every day… One day… Because of that… Because of that… Until finally…", prompt);
+    }
+
+    [Fact]
+    public void Every_framework_has_a_display_name()
+        => Assert.All(Enum.GetValues<SalesPitchFramework>(), framework => Assert.NotEmpty(framework.DisplayName()));
 
     [Fact]
     public async Task Streams_the_chunks_in_order()

@@ -1,5 +1,3 @@
-using System.ComponentModel;
-
 namespace SalesPitch.WebApp.Models;
 
 public enum SalesPitchFramework
@@ -122,5 +120,37 @@ public enum SalesPitchFramework
     ///     * High-end fashion or luxury products
     ///     * Next-generation gaming or entertainment products
     /// </remarks>
-    SUSPENSE
+    SUSPENSE,
+    
+    /// <summary>
+    ///     Pixar (Once upon a time… Every day… One day… Because of that… Because of that… Until finally…)
+    ///     The six-sentence story structure used at Pixar: a situation, the event that changes it, its consequences and the resolution.
+    /// </summary>
+    /// <remarks>
+    ///     * Product launches
+    ///     * Start-up or vision pitches
+    ///     * Customer success stories
+    ///     * Products that replace a frustrating routine
+    /// </remarks>
+    Pixar
+}
+
+public static class SalesPitchFrameworkExtensions
+{
+    public static string DisplayName(this SalesPitchFramework framework)
+        => framework switch
+        {
+            SalesPitchFramework.AIDA => "AIDA (Attention, Interest, Desire, Action)",
+            SalesPitchFramework.PAS => "PAS (Problem-Agitate-Solve)",
+            SalesPitchFramework.USP => "USP (Unique Selling Proposition)",
+            SalesPitchFramework.FeaturesBenefits => "Features-Benefits",
+            SalesPitchFramework.Storytelling => "Storytelling",
+            SalesPitchFramework.WIIFM => "WIIFM (What's In It For Me)",
+            SalesPitchFramework.Youtility => "Youtility",
+            SalesPitchFramework.FAB => "FAB (Features, Advantages, Benefits)",
+            SalesPitchFramework.HHE => "HHE (Headline, Hook, Empathy)",
+            SalesPitchFramework.SUSPENSE => "SUSPENSE (Surprise, Uniqueness, Specifics, Promise, Excitement, Newness, Story)",
+            SalesPitchFramework.Pixar => "Pixar (Once upon a time… Every day… One day… Because of that… Because of that… Until finally…)",
+            _ => throw new ArgumentOutOfRangeException(nameof(framework), framework, null)
+        };
 }

@@ -62,7 +62,7 @@ public class SalesPitchService(ChatClient chatClient) : ISalesPitchService
     private static string GetUserPrompt(SalesPitchRequest request)
     {
         return $"""
-            The structure should be based on the {request.Framework} framework. 
+            The structure should be based on the {request.Framework.DisplayName()} framework. 
             Your focus should predominantly be on highlighting the product's challenges and advantages, 
             using compelling headlines to draw in the audience.
             The output must be print-ready without any instructions.

@@ -7,7 +7,7 @@ public class GermanLanguageService : ILanguageService
     public string GetChatGPTUserPrompt(SalesPitchSettings settings)
     {
         return $"""
-            Verfasse ein Verkaufsargument für das folgende Produkt mit dem Verkaufsrahmen {settings.Framework}. 
+            Verfasse ein Verkaufsargument für das folgende Produkt mit dem Verkaufsrahmen {SalesPitchFrameworkMarkup(settings.Framework)}. 
             Betone die Probleme und Vorteile. 
             Formuliere das Verkaufsargument so, dass es dem Publikum präsentiert werden kann, mit Aufmerksamkeit erregenden Überschriften während des gesamten Arguments, 
             füge keine Anweisungen hinzu.
@@ -53,6 +53,8 @@ public class GermanLanguageService : ILanguageService
                 => $"{framework} (Überschrift, Haken, Empathie)",
             SalesPitchFramework.SUSPENSE
                 => $"{framework} (Überraschung, Originalität, spezifische Details, Versprechen, Aufregung, Neuheit, Geschichte)",
+            SalesPitchFramework.Pixar
+                => $"{framework} (Es war einmal… Jeden Tag… Eines Tages… Deshalb… Deshalb… Bis schließlich…)",
             _ => throw new ArgumentOutOfRangeException(nameof(framework), framework, null)
         };
 
