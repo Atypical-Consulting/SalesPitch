@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-SalesPitch is a .NET 9.0 CLI application that generates professional sales pitches using OpenAI GPT-4o. The application supports multiple languages (English, French, German, Spanish) and implements 10 different sales frameworks (AIDA, PAS, USP, etc.).
+SalesPitch is a .NET 11.0 CLI application that generates professional sales pitches using OpenAI GPT-4o. The application supports multiple languages (English, French, German, Spanish) and implements 10 different sales frameworks (AIDA, PAS, USP, etc.).
 
 ## Common Commands
 
@@ -17,10 +17,8 @@ dotnet build --configuration Release
 # Run the application
 dotnet run --configuration Release --project src/SalesPitch
 
-# Using NUKE build automation
-./build.sh        # Unix/macOS
-build.cmd         # Windows
-build.ps1         # PowerShell
+# Using the Isotope build (build.cs); no target lists them, CI runs `test publish`
+dotnet run build.cs -- compile
 ```
 
 ### Development
@@ -47,7 +45,7 @@ dotnet publish src/SalesPitch --configuration Release --self-contained --runtime
 - **Spectre.Console**: Rich console UI framework for CLI interactions
 - **Betalgo.Ranul.OpenAI**: OpenAI API integration
 - **Microsoft.Extensions.DependencyInjection**: Dependency injection container
-- **NUKE**: Build automation system
+- **Isotope**: Build automation (`build.cs`)
 
 ### Configuration
 - OpenAI API configuration in `appsettings.json`

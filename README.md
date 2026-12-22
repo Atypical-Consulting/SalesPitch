@@ -7,7 +7,7 @@
 <!-- Badges: Row 1 — Identity -->
 [![Atypical-Consulting - SalesPitch](https://img.shields.io/static/v1?label=Atypical-Consulting&message=SalesPitch&color=blue&logo=github)](https://github.com/Atypical-Consulting/SalesPitch)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![.NET 9](https://img.shields.io/badge/.NET-9.0-purple?logo=dotnet)](https://dotnet.microsoft.com/)
+[![.NET 11](https://img.shields.io/badge/.NET-11.0-purple?logo=dotnet)](https://dotnet.microsoft.com/)
 [![stars - SalesPitch](https://img.shields.io/github/stars/Atypical-Consulting/SalesPitch?style=social)](https://github.com/Atypical-Consulting/SalesPitch)
 [![forks - SalesPitch](https://img.shields.io/github/forks/Atypical-Consulting/SalesPitch?style=social)](https://github.com/Atypical-Consulting/SalesPitch)
 
@@ -71,17 +71,17 @@ dotnet run --configuration Release --project src/SalesPitch
 
 | Layer | Technology |
 |-------|-----------|
-| Runtime | .NET 9.0 |
+| Runtime | .NET 11.0 |
 | AI | OpenAI GPT-4 via [Betalgo.Ranul.OpenAI](https://github.com/betalgo/openai) 9.x |
-| CLI | [Spectre.Console](https://spectreconsole.net/) 0.49 |
-| DI | [Scrutor](https://github.com/khellang/Scrutor) 5.x |
-| Build | [Nuke](https://nuke.build/) |
+| CLI | [Spectre.Console](https://spectreconsole.net/) 0.57 |
+| DI | [Scrutor](https://github.com/khellang/Scrutor) 7.x |
+| Build | [Isotope](https://github.com/Atypical-Consulting/Isotope) |
 
 ## Getting Started
 
 ### Prerequisites
 
-- [.NET 9.0 SDK](https://dotnet.microsoft.com/download/dotnet/9.0) or later
+- [.NET 11.0 SDK](https://dotnet.microsoft.com/download/dotnet/11.0) or later
 - An [OpenAI API key](https://platform.openai.com/signup/)
 
 ### Installation
@@ -172,8 +172,10 @@ SalesPitch/
 │       │   └── Language/       # Language-specific prompt services
 │       ├── TypeConverters/     # Custom type converters
 │       └── Program.cs          # Application entry point
-├── build/                      # Nuke build automation
+├── SalesPitch.WebApp/          # Blazor web app
 ├── assets/                     # Screenshots and images
+├── docs/adr/                   # Architecture decision records
+├── build.cs                    # Isotope build: `dotnet run build.cs`
 ├── SalesPitch.sln              # Solution file
 └── README.md
 ```

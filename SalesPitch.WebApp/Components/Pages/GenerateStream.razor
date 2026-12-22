@@ -88,7 +88,6 @@
                                       Variant="Variant.Filled" 
                                       Color="Color.Primary"
                                       StartIcon="@Icons.Material.Filled.Stream"
-                                      Loading="@_isGenerating"
                                       Disabled="@_isGenerating">
                                 @(_isGenerating ? "Streaming..." : "Start Streaming")
                             </MudButton>
@@ -135,7 +134,7 @@
                                 <MudIconButton Icon="@Icons.Material.Filled.ContentCopy" 
                                               Color="Color.Primary"
                                               OnClick="@CopyToClipboard"
-                                              Title="Copy to clipboard" />
+                                              title="Copy to clipboard" />
                             }
                             @if (_isGenerating)
                             {
@@ -226,7 +225,6 @@
             _streamedContent = string.Empty;
             _wordCount = 0;
             _cancellationTokenSource = new CancellationTokenSource();
-            StateHasChanged();
             
             if (_request.IsDemo)
             {
@@ -269,7 +267,6 @@
             _isGenerating = false;
             _cancellationTokenSource?.Dispose();
             _cancellationTokenSource = null;
-            StateHasChanged();
         }
     }
 
@@ -277,7 +274,6 @@
     {
         _cancellationTokenSource?.Cancel();
         _isGenerating = false;
-        StateHasChanged();
     }
 
     private void ClearForm()
