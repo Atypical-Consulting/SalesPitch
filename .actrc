@@ -1,0 +1,4 @@
+-P ubuntu-latest=catthehacker/ubuntu:act-latest
+# The act images lack libicu, so dotnet aborts on its first command; GitHub's runners have it.
+# Trade-off: culture-sensitive code runs invariant locally.
+--env DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1
