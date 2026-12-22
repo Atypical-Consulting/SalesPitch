@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.1](https://github.com/Atypical-Consulting/SalesPitch/compare/v1.0.0...v1.0.1) (2026-12-22)
+
+
+### Bug Fixes
+
+* write the web pitch in the selected language ([#52](https://github.com/Atypical-Consulting/SalesPitch/issues/52)) ([d6fa221](https://github.com/Atypical-Consulting/SalesPitch/commit/d6fa2215e13d648981f52d955f1729d6197504c4))
+
 ## 1.0.0 (2026-12-22)
 
 
