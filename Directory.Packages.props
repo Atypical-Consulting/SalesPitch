@@ -3,7 +3,7 @@
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
   </PropertyGroup>
   <ItemGroup>
-    <PackageVersion Include="DaisyBlazor.Components" Version="0.12.1" />
+    <PackageVersion Include="DaisyBlazor.Components" Version="0.13.0" />
     <PackageVersion Include="Isotope.DotNet" Version="0.6.0" />
     <PackageVersion Include="Microsoft.Extensions.Configuration" Version="11.0.1" />
     <PackageVersion Include="Microsoft.Extensions.Configuration.Json" Version="11.0.1" />
